@@ -396,12 +396,12 @@ function Hanger({ uid, side, kind, material, clips = false }: { uid: string; sid
               <rect x="53" y="37" width="94" height="7" rx="3" fill={bar} />
               {[68, 126].map(x => <rect key={x} x={x} y="40" width="6" height="14" rx="2" fill={`url(#${uid}-chrome)`} />)}
             </g>
-          ) : <>
+          ) : kind ? <>
           <path d={BAR} fill="none" stroke="black" strokeOpacity="0.25" strokeWidth="9.5" strokeLinecap="round" transform="translate(0.6 1.6)" />
           <path d={BAR} fill="none" stroke={bar} strokeWidth="8.5" strokeLinecap="round" />
           {material === "wood" && <path d={BAR} fill="none" stroke={`url(#${uid}-woodgrain)`} strokeWidth="8.5" strokeLinecap="round" />}
           <path d={BAR_HI} fill="none" stroke="white" strokeOpacity={material === "wood" ? 0.3 : 0.14} strokeWidth="1.1" strokeLinecap="round" />
-          </>}
+          </> : null}
           <Hook uid={uid} />
         </>
       )}
