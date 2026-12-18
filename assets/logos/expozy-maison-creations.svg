@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <defs>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C08B" />
+      <stop offset="50%" stop-color="#C89D66" />
+      <stop offset="100%" stop-color="#9A7442" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="220" fill="#141011" rx="6" />
+  <rect x="10" y="10" width="580" height="200" fill="none" stroke="#C89D66" stroke-width="0.7" stroke-opacity="0.35" rx="3" />
+  <text x="300" y="46" text-anchor="middle" fill="#C89D66" font-family="'Montserrat', sans-serif" font-size="8.5" font-weight="600" letter-spacing="5">
+    MAISON II (HERITAGE HOUSE)  •  124 MACKAN ROAD
+  </text>
+  <text x="306" y="108" text-anchor="middle" fill="url(#gold2)" font-family="'Italiana', 'Cormorant Garamond', Georgia, serif" font-size="52" letter-spacing="18">
+    EXPOZY
+  </text>
+  <line x1="160" y1="126" x2="440" y2="126" stroke="#C89D66" stroke-width="0.75" stroke-opacity="0.5" />
+  <text x="303" y="152" text-anchor="middle" fill="#F8F6F6" font-family="'Montserrat', sans-serif" font-size="13" font-weight="500" letter-spacing="10">
+    CREATIONS
+  </text>
+  <text x="300" y="182" text-anchor="middle" fill="#C89D66" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" font-style="italic" letter-spacing="2.5">
+    Founding Bespoke Atelier  •  Est. 2002
+  </text>
+</svg>

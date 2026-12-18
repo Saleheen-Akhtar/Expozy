@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ground: #313628;
+  --ink: #E5E7E6;
+  --frames: #595358;
+  --action: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* FIX #6 FROM DUMPIT WORKFLOW (Page 8 & 16):
+   Never put overflow clipping on html. It kills CSS sticky pins silently.
+*/
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #313628;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #313628;
+  color: #E5E7E6;
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #F59E0B;
+  color: #171615;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

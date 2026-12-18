@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPOZY — Tailored Culture | Est. 2002</title>
+  <meta name="description" content="Expozy Tailored Culture — Bespoke luxury tailoring, handcrafted in Shivaji Nagar, Bangalore since 2002." />
+
+  <!-- Google Fonts: Cormorant Garamond, Syne, Montserrat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+
+  <style>
+    :root {
+      --studio-bg: #9E8062;
+      --studio-cove: #B89C7E;
+      --studio-floor: #CBB093;
+      --ivory: #F6EFE5;
+      --ink: #11100F;
+      --gold: #D4AF37;
+      --font-serif: 'Cormorant Garamond', 'Bodoni MT', Georgia, serif;
+      --font-display: 'Montserrat', sans-serif;
+      --font-wide: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--studio-bg);
+      color: var(--ivory);
+      font-family: var(--font-wide);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Hero Stage with Image Background */
+    .studio-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #171615;
+    }
+
+    /* LAYER 1: Background Walls */
+    .hero-bg-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(17, 16, 15, 0.1) 0%, rgba(17, 16, 15, 0.45) 85%),
+                  linear-gradient(to bottom, rgba(17, 16, 15, 0.6) 0%, transparent 20%, transparent 75%, rgba(17, 16, 15, 0.8) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Ambient Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ======================================================================
+       LAYER 1.5 (MIDDLE): Live Vector Typography "EXPOZY"
+       ====================================================================== */
+    .word-layer {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      width: 100%;
+      max-width: 1680px;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .brand-svg-word {
+      width: 96%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .brand-text {
+      font-family: 'Cormorant Garamond', 'Bodoni MT', Georgia, serif;
+      font-size: 290px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      fill: #F6EFE5;
+      text-anchor: middle;
+      filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.75));
+    }
+
+    /* ======================================================================
+       LAYER 2 (FOREGROUND): Model & Draped Cloth Cutout Layer
+       ====================================================================== */
+    .model-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 20;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .hero-model-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    }
+
+    /* Minimal Editorial Modal Backdrop & Spring Animation */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(145, 115, 88, 0.4);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+      padding: 1.25rem;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-clean-card {
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .modal-overlay.open .modal-clean-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Minimal Pill Garment Selector */
+    .garment-pill {
+      border: 1px solid rgba(17, 16, 15, 0.2);
+      color: rgba(17, 16, 15, 0.75);
+      background: transparent;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .garment-pill:hover {
+      border-color: rgba(17, 16, 15, 0.6);
+      color: #11100F;
+    }
+    .garment-pill.active {
+      background: #11100F;
+      color: #F6EFE5;
+      border-color: #11100F;
+      box-shadow: 0 4px 12px rgba(17, 16, 15, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+
+  <div class="studio-stage p-4 sm:p-6 lg:p-8">
+    <!-- LAYER 1: Background Image (Walls Only) -->
+    <div id="bg-walls-layer" class="hero-bg-container">
+      <img src="assets/hero/hero_royal_walls_bg.jpg" alt="Expozy Royal Palace Atelier Architecture" class="hero-bg-img" />
+      <div class="hero-scrim"></div>
+    </div>
+
+    <!-- ====================================================================
+         TOP HEADER (Full-Bleed Editorial Framing)
+         Left: EXPOZY TAILORED CULTURE / EST. 2002
+         Center: BANGALORE ATELIER / SARTORIAL BESPOKE
+         Right: BOOK FITTING / WHATSAPP CONCIERGE
+         ==================================================================== -->
+    <header class="relative z-30 w-full max-w-[1520px] mx-auto shrink-0">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F6EFE5] border-b border-white/20 pb-3">
+        
+        <!-- Brand & Heritage -->
+        <div class="flex items-center gap-3">
+          <span class="text-base sm:text-xl font-black tracking-tighter">EXPOZY</span>
+          <span class="hidden sm:inline text-white/40">/</span>
+          <span class="text-[11px] text-white/80 hidden sm:inline">TAILORED CULTURE • EST. 2002</span>
+        </div>
+
+        <!-- Center Atelier Location Badge -->
+        <div class="hidden md:flex items-center gap-2 text-[11px] text-[#F6EFE5]/90 tracking-widest font-mono">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+          <span>SHIVAJI NAGAR ATELIER • BANGALORE</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button type="button" onclick="openFittingModal()" class="px-4 py-1.5 rounded-full border border-[#F6EFE5] text-[11px] font-bold hover:bg-[#F6EFE5] hover:text-[#11100F] transition shadow-sm cursor-pointer">
+            BOOK FITTING
+          </button>
+          <a href="https://wa.me/919449906840?text=Hello%20Expozy%20Tailored%20Culture,%20I%20would%20like%20to%20commission%20a%20bespoke%20suit." target="_blank" class="px-4 py-1.5 rounded-full bg-[#D4AF37] text-[#11100F] text-[11px] font-extrabold hover:bg-[#F6EFE5] transition no-underline hidden sm:inline">
+            WHATSAPP ✦
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         CENTER HERO STAGE (SEPARATE SPATIAL LAYERS)
+         Layer 1.5 (Middle): Live Vector Typography "EXPOZY"
+         Layer 2 (Foreground): Royal Sherwani Model & Draped Velvet Cutout
+         ==================================================================== -->
+    <main class="relative z-10 w-full flex-1 flex items-center justify-center min-h-0 pointer-events-none">
+      
+      <!-- LAYER 1.5 (Middle): The Word in the Background -->
+      <div id="word-layer" class="word-layer">
+        <svg class="brand-svg-word" viewBox="0 0 1480 360" preserveAspectRatio="xMidYMid meet">
+          <text x="50%" y="275" class="brand-text">EXPOZY</text>
+        </svg>
+      </div>
+
+      <!-- LAYER 2 (Foreground): Model and Cloth Layer -->
+      <div id="model-layer" class="model-layer">
+        <img src="assets/hero/hero_royal_model_cutout.png" alt="Expozy Royal Sherwani Model & Velvet Drapery" class="hero-model-img" />
+      </div>
+
+    </main>
+
+    <!-- ====================================================================
+         BOTTOM BAR (Full-Bleed Editorial Framing)
+         Left: NEVER BASIC
+         Center: Narrative Subtitle & Heritage
+         Right: COMMISSION NOW
+         ==================================================================== -->
+    <footer class="relative z-30 w-full max-w-[1520px] mx-auto shrink-0 border-t border-white/20 pt-3">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-[#F6EFE5]">
+        
+        <!-- Bottom Left: NEVER BASIC -->
+        <div class="font-display font-black text-xl sm:text-2xl uppercase tracking-tighter leading-none">
+          NEVER<br class="hidden md:block" />
+          BASIC
+        </div>
+
+        <!-- Bottom Center: Narrative Subtitle from Reference -->
+        <div class="text-xs sm:text-[13px] font-medium text-[#F6EFE5]/90 max-w-lg mx-auto leading-relaxed">
+          Designed for those who never follow the crowd.<br />
+          A new chapter of elevated essentials and statement silhouettes. Handcrafted in Shivaji Nagar since 2002.
+        </div>
+
+        <!-- Bottom Right: COMMISSION NOW -->
+        <div class="font-display font-black text-xl sm:text-2xl uppercase tracking-tighter leading-none text-right">
+          <button type="button" onclick="openFittingModal()" class="hover:text-[#D4AF37] transition text-left md:text-right">
+            COMMISSION<br class="hidden md:block" />
+            NOW
+          </button>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- ========================================================================
+       INTERACTIVE FITTING APPOINTMENT MODAL (MINIMAL EDITORIAL ATELIER DOCKET)
+       ======================================================================== -->
+  <div id="fitting-modal" class="modal-overlay" onclick="closeFittingModal(event)">
+    <div class="modal-clean-card max-w-md w-full bg-[#F6EFE5] text-[#11100F] rounded-[28px] p-6 sm:p-9 shadow-[0_30px_90px_rgba(40,25,15,0.28)] border border-white/60 relative text-left" onclick="event.stopPropagation()">
+      
+      <!-- Minimal Header -->
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#11100F]/10">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#11100F]/55 block">
+            EXPOZY ATELIER • BANGALORE
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal italic tracking-tight text-[#11100F] mt-1">
+            Private Fitting
+          </h2>
+          <p class="text-xs text-[#11100F]/65 mt-1 leading-relaxed font-sans">
+            38-point precision measurement at our Shivaji Nagar atelier.
+          </p>
+        </div>
+
+        <button type="button" onclick="closeFittingModal()" class="w-8 h-8 rounded-full border border-[#11100F]/15 hover:border-[#11100F]/50 flex items-center justify-center text-[#11100F]/60 hover:text-[#11100F] transition shrink-0 cursor-pointer" aria-label="Close modal">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Minimal Consultation Form -->
+      <form class="mt-6 space-y-5" onsubmit="handleBookingSubmit(event)">
+        
+        <!-- Clean Hairline Input: Name -->
+        <div>
+          <label for="client-name" class="block text-[10px] font-mono uppercase tracking-widest text-[#11100F]/60 mb-1">
+            Client Name
+          </label>
+          <input 
+            type="text" 
+            id="client-name" 
+            required 
+            placeholder="Sahil Khan" 
+            class="w-full bg-transparent border-b border-[#11100F]/20 focus:border-[#11100F] py-1.5 text-sm text-[#11100F] placeholder-[#11100F]/30 outline-none transition duration-150 font-sans" 
+          />
+        </div>
+
+        <!-- Clean Hairline Input: Phone -->
+        <div>
+          <label for="client-phone" class="block text-[10px] font-mono uppercase tracking-widest text-[#11100F]/60 mb-1">
+            WhatsApp / Phone
+          </label>
+          <input 
+            type="tel" 
+            id="client-phone" 
+            required 
+            placeholder="+91 94499 06840" 
+            class="w-full bg-transparent border-b border-[#11100F]/20 focus:border-[#11100F] py-1.5 text-sm text-[#11100F] placeholder-[#11100F]/30 outline-none transition duration-150 font-sans" 
+          />
+        </div>
+
+        <!-- Silhouette Selection: Ultra-Clean Pill Tags -->
+        <div>
+          <label class="block text-[10px] font-mono uppercase tracking-widest text-[#11100F]/60 mb-2">
+            Garment of Interest
+          </label>
+          <input type="hidden" id="client-garment" value="Sand Linen Suit" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectPill('Sand Linen Suit', this)" class="garment-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              Sand Linen Suit
+            </button>
+            <button type="button" onclick="selectPill('Zardozi Sherwani', this)" class="garment-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              Zardozi Sherwani
+            </button>
+            <button type="button" onclick="selectPill('Gala Tuxedo', this)" class="garment-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              Gala Tuxedo
+            </button>
+            <button type="button" onclick="selectPill('DB Blazer & Gurkha', this)" class="garment-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              DB Blazer & Gurkha
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button: Clean Black Pill Matching Hero Style -->
+        <button type="submit" class="w-full mt-6 py-3 rounded-full bg-[#11100F] hover:bg-[#2C241D] text-[#F6EFE5] text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
+          <span>Request on WhatsApp</span>
+          <span class="text-xs">✦</span>
+        </button>
+
+      </form>
+
+      <!-- Minimal Atelier Footer -->
+      <div class="mt-5 pt-3 border-t border-[#11100F]/10 text-center text-[10px] font-mono text-[#11100F]/50">
+        14 Commercial St, Shivaji Nagar, Bangalore • +91 94499 06840
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       SCRIPTS: MODAL INTERACTION, PILL SELECTOR & 3D PARALLAX
+       ======================================================================== -->
+  <script>
+    function openFittingModal() {
+      document.getElementById('fitting-modal').classList.add('open');
+    }
+
+    function closeFittingModal(e) {
+      document.getElementById('fitting-modal').classList.remove('open');
+    }
+
+    function selectPill(name, el) {
+      document.getElementById('client-garment').value = name;
+      document.querySelectorAll('.garment-pill').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value;
+      const phone = document.getElementById('client-phone').value;
+      const garment = document.getElementById('client-garment').value;
+      const msg = encodeURIComponent(`Hello Expozy Tailored Culture,\n\nI would like to book a private bespoke fitting appointment.\nClient Name: ${name}\nPhone: ${phone}\nSilhouette: ${garment}\nAtelier: 14 Commercial St, Shivaji Nagar, Bangalore`);
+      window.open(`https://wa.me/919449906840?text=${msg}`, '_blank');
+      closeFittingModal();
+    }
+
+    // Multi-Layer 3D Spatial Parallax (Antigravity Design Engine)
+    const bgWallsLayer = document.getElementById('bg-walls-layer');
+    const wordLayer = document.getElementById('word-layer');
+    const modelLayer = document.getElementById('model-layer');
+
+    window.addEventListener('mousemove', (e) => {
+      const xNorm = (e.clientX / window.innerWidth) - 0.5;
+      const yNorm = (e.clientY / window.innerHeight) - 0.5;
+
+      // Layer 1: Background Walls (Slow background sway)
+      if (bgWallsLayer) {
+        const bgX = xNorm * 8;
+        const bgY = yNorm * 5;
+        bgWallsLayer.style.transform = `scale(1.06) translate(${bgX}px, ${bgY}px)`;
+      }
+
+      // Layer 1.5: Brand Typography EXPOZY (Medium depth parallax)
+      if (wordLayer) {
+        const wordX = xNorm * -16;
+        const wordY = yNorm * -9;
+        wordLayer.style.transform = `translate(calc(-50% + ${wordX}px), calc(-55% + ${wordY}px))`;
+      }
+
+      // Layer 2: Model & Draped Velvet Cloth (Foreground responsive parallax)
+      if (modelLayer) {
+        const modelX = xNorm * -28;
+        const modelY = yNorm * -15;
+        modelLayer.style.transform = `translate(${modelX}px, ${modelY}px)`;
+      }
+    });
+
+    window.addEventListener('mouseleave', () => {
+      if (bgWallsLayer) bgWallsLayer.style.transform = 'scale(1.06) translate(0px, 0px)';
+      if (wordLayer) wordLayer.style.transform = 'translate(-50%, -55%)';
+      if (modelLayer) modelLayer.style.transform = 'translate(0px, 0px)';
+    });
+  </script>
+</body>
+</html>

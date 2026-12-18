@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+  <defs>
+    <linearGradient id="imperialGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DBB2" />
+      <stop offset="35%" stop-color="#E5C08B" />
+      <stop offset="70%" stop-color="#BB9862" />
+      <stop offset="100%" stop-color="#E5C08B" />
+    </linearGradient>
+    <linearGradient id="subtleGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BB9862" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E5C08B" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#BB9862" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="360" fill="#0F0B0C" rx="8" />
+  <rect x="14" y="14" width="772" height="332" fill="none" stroke="url(#imperialGold)" stroke-width="0.75" stroke-opacity="0.35" rx="4" />
+
+  <!-- Sartorial Diamond & Needle Crest -->
+  <g transform="translate(400, 88)">
+    <!-- Outer Diamond -->
+    <polygon points="0,-46 46,0 0,46 -46,0" fill="none" stroke="url(#imperialGold)" stroke-width="1.5" />
+    <!-- Inner Rotated Square / Filigree -->
+    <polygon points="0,-36 36,0 0,36 -36,0" fill="none" stroke="url(#imperialGold)" stroke-width="0.75" stroke-dasharray="3,2" />
+    <!-- Vertical Sartorial Needle -->
+    <line x1="0" y1="-56" x2="0" y2="56" stroke="url(#imperialGold)" stroke-width="1.2" />
+    <ellipse cx="0" cy="-49" rx="1.8" ry="4" fill="#0F0B0C" stroke="url(#imperialGold)" stroke-width="1" />
+    <!-- Stylized EX Monogram inside Crest -->
+    <path d="M-16,-12 L-4,-12 M-16,0 L-6,0 M-16,12 L-4,12 M-16,-12 L-16,12" stroke="url(#imperialGold)" stroke-width="1.8" stroke-linecap="square" fill="none" />
+    <path d="M4,-12 L18,12 M18,-12 L4,12" stroke="url(#imperialGold)" stroke-width="1.8" stroke-linecap="square" fill="none" />
+    <!-- Flanking Filigree Lines -->
+    <line x1="-140" y1="0" x2="-60" y2="0" stroke="url(#subtleGold)" stroke-width="1" />
+    <line x1="60" y1="0" x2="140" y2="0" stroke="url(#subtleGold)" stroke-width="1" />
+    <polygon points="-58,0 -53,-4 -48,0 -53,4" fill="url(#imperialGold)" />
+    <polygon points="58,0 53,-4 48,0 53,4" fill="url(#imperialGold)" />
+  </g>
+
+  <!-- Est. 2002 Header -->
+  <text x="400" y="168" text-anchor="middle" fill="#BB9862" font-family="'Montserrat', 'DM Sans', sans-serif" font-size="10" font-weight="500" letter-spacing="6">
+    EST. 2002  •  BESPOKE TAILORING HOUSE
+  </text>
+
+  <!-- Primary Wordmark: EXPOZY -->
+  <text x="408" y="238" text-anchor="middle" fill="url(#imperialGold)" font-family="'Italiana', 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif" font-size="68" font-weight="400" letter-spacing="22">
+    EXPOZY
+  </text>
+
+  <!-- Divider Ornament: ⸻ ◇ ⸻ -->
+  <g transform="translate(400, 266)">
+    <line x1="-110" y1="0" x2="-14" y2="0" stroke="url(#subtleGold)" stroke-width="1" />
+    <polygon points="0,-5 5,0 0,5 -5,0" fill="none" stroke="url(#imperialGold)" stroke-width="1.2" />
+    <line x1="14" y1="0" x2="110" y2="0" stroke="url(#subtleGold)" stroke-width="1" />
+  </g>
+
+  <!-- Brand Promise / Tagline -->
+  <text x="400" y="298" text-anchor="middle" fill="#F8F6F6" font-family="'Cormorant Garamond', Georgia, serif" font-size="17" font-style="italic" letter-spacing="4">
+    The Art of <tspan fill="#E5C08B">Distinction</tspan>
+  </text>
+
+  <!-- Origin -->
+  <text x="400" y="324" text-anchor="middle" fill="#9E968F" font-family="'Montserrat', sans-serif" font-size="9" font-weight="500" letter-spacing="5">
+    SHIVAJI NAGAR  •  BENGALURU
+  </text>
+</svg>

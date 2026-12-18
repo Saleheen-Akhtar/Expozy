@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DBB2" />
+      <stop offset="45%" stop-color="#E5C08B" />
+      <stop offset="100%" stop-color="#BB9862" />
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" rx="120" fill="#0F0B0C" />
+  <circle cx="120" cy="120" r="110" fill="none" stroke="url(#crestGold)" stroke-width="1" stroke-opacity="0.4" />
+  <circle cx="120" cy="120" r="102" fill="none" stroke="url(#crestGold)" stroke-width="0.6" stroke-dasharray="2,3" stroke-opacity="0.5" />
+
+  <g transform="translate(120, 120)">
+    <!-- Outer Sartorial Diamond -->
+    <polygon points="0,-68 68,0 0,68 -68,0" fill="none" stroke="url(#crestGold)" stroke-width="2" />
+    <!-- Inner Filigree Diamond -->
+    <polygon points="0,-54 54,0 0,54 -54,0" fill="none" stroke="url(#crestGold)" stroke-width="0.9" stroke-dasharray="4,3" />
+    <!-- Corner Accents -->
+    <polygon points="0,-78 4,-72 0,-66 -4,-72" fill="url(#crestGold)" />
+    <polygon points="0,78 4,72 0,66 -4,72" fill="url(#crestGold)" />
+    <polygon points="-78,0 -72,-4 -66,0 -72,4" fill="url(#crestGold)" />
+    <polygon points="78,0 72,-4 66,0 72,4" fill="url(#crestGold)" />
+
+    <!-- Central Bespoke Needle -->
+    <line x1="0" y1="-84" x2="0" y2="84" stroke="url(#crestGold)" stroke-width="1.5" />
+    <ellipse cx="0" cy="-73" rx="2.2" ry="5" fill="#0F0B0C" stroke="url(#crestGold)" stroke-width="1.2" />
+
+    <!-- Interlocking E and X -->
+    <path d="M-24,-18 L-6,-18 M-24,0 L-9,0 M-24,18 L-6,18 M-24,-18 L-24,18" stroke="url(#crestGold)" stroke-width="2.6" stroke-linecap="square" fill="none" />
+    <path d="M6,-18 L26,18 M26,-18 L6,18" stroke="url(#crestGold)" stroke-width="2.6" stroke-linecap="square" fill="none" />
+  </g>
+
+  <text x="120" y="214" text-anchor="middle" fill="#BB9862" font-family="'Montserrat', sans-serif" font-size="8" font-weight="600" letter-spacing="4">
+    EST. 2002
+  </text>
+</svg>

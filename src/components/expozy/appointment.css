@@ -1,0 +1,92 @@
+.ex-appointment {
+  --counter: #c2cfc0;
+  background: var(--counter);
+  padding-block: clamp(65px, 6.9vw, 113px);
+}
+.ex-appointment:focus { outline: none; }
+.ex-appointment .ex-container { max-width: 1180px; }
+.ex-docket {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(225px,.38fr);
+  position: relative;
+  background: #f9f4e8;
+  box-shadow: 2px 10px 19px -10px rgb(32 54 36 / 34%);
+}
+.ex-docket-main { padding: clamp(24px, 3.2vw, 56px) clamp(22px, 3.9vw, 66px); }
+.ex-docket-heading { border-bottom: 1px solid #a6ad97; padding-bottom: 18px; }
+.ex-docket-heading h2 { font-size: clamp(4.15rem, 7.6vw, 8.1rem); }
+.ex-docket-heading p { max-width: 46ch; margin-top: 15px; line-height: 1.28; }
+.ex-book-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 12px 0 6px; border-bottom: 1px dashed #aaa991; }
+.ex-book-list h3 { font-size: 1.16rem; font-style: italic; font-weight: 600; }
+.ex-book-list ul { display: flex; flex-wrap: wrap; gap: 0 12px; list-style: none; padding: 0; }
+.ex-book-list button { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; color: var(--ex-cherry-deep); font-size: 1.08rem; }
+.ex-book-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 26px; margin-top: 22px; }
+.ex-field { display: block; min-width: 0; font-weight: 650; font-size: 1.02rem; line-height: 1.19; }
+.ex-field span { color: var(--ex-muted); font-size: .96rem; font-style: italic; font-weight: 500; }
+.ex-field-full { grid-column: 1 / -1; }
+.ex-field :is(select,input,textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 2px;
+  border: 0;
+  border-bottom: 1px solid #9ba78f;
+  border-radius: 0;
+  padding: 6px 2px;
+  color: var(--ex-ink);
+  background-color: transparent;
+  font: 500 1.13rem/1.2 var(--ex-serif), Georgia, serif;
+}
+.ex-field select option, .ex-field select optgroup { background: #f9f4e8; color: var(--ex-ink); }
+.ex-field textarea { display: block; resize: vertical; }
+.ex-field ::placeholder { color: #677469; opacity: 1; }
+.ex-field :is(select,input,textarea):focus-visible { outline-offset: 2px; }
+.ex-whatsapp { margin-top: 25px; min-width: 0; }
+.expozy .ex-book-note { margin-top: 7px; font-size: 1rem; color: var(--ex-muted); line-height: 1.25; }
+.ex-docket-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(22px, 2.6vw, 42px);
+  border-left: 1px dashed #a99682;
+  background: linear-gradient(90deg, #e6deca, #f3ead7 7%, #ede4ce);
+  transform-origin: left;
+}
+.ex-docket-stub::before, .ex-docket-stub::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 24px;
+  height: 13px;
+  background: var(--counter);
+}
+.ex-docket-stub::before { top: -1px; border-radius: 0 0 15px 15px; }
+.ex-docket-stub::after { bottom: -1px; border-radius: 15px 15px 0 0; }
+.ex-stub-address { width: 100%; margin-top: 22px; padding-bottom: 19px; margin-bottom: 8px; border-bottom: 1px solid #baa894; }
+.ex-stub-address h3 { font-size: clamp(2.2rem, 3.5vw, 3.9rem); line-height: .95; font-weight: 500; letter-spacing: -.035em; }
+.ex-stub-address address { margin-top: 16px; font-style: normal; line-height: 1.32; }
+.ex-docket-stub .ex-house-mark { width: 50px; margin-top: 24px; color: #8e4d50; transform: rotate(-7deg); }
+.ex-docket-stub .ex-text-link { font-size: 1.08rem; min-height: 38px; }
+@media (max-width: 740px) {
+  .ex-docket { grid-template-columns: minmax(0,1fr); }
+  .ex-docket-main { padding: 24px 19px; }
+  .ex-docket-heading h2 { font-size: clamp(4.15rem, 14vw, 5.9rem); }
+  .ex-docket-heading p { margin-top: 11px; }
+  .ex-book-fields { gap: 14px; margin-top: 19px; }
+  .ex-docket-stub { display: block; border: 0; border-top: 1px dashed #a99682; background: linear-gradient(#e6deca, #f3ead7 12%, #ede4ce); padding: 20px; }
+  .ex-docket-stub::before, .ex-docket-stub::after { top: -11px; bottom: auto; width: 12px; height: 22px; }
+  .ex-docket-stub::before { left: -1px; border-radius: 0 14px 14px 0; }
+  .ex-docket-stub::after { right: -1px; left: auto; border-radius: 14px 0 0 14px; }
+  .ex-stub-address { margin: 9px 0 4px; padding-bottom: 9px; }
+  .ex-stub-address h3 { font-size: 2rem; }
+  .ex-stub-address address { margin-top: 6px; font-size: 1.08rem; max-width: 38ch; }
+  .ex-docket-stub .ex-text-link { margin-right: 12px; }
+  .ex-docket-stub .ex-house-mark { width: 32px; position: absolute; top: 14px; right: 19px; margin: 0; }
+}
+@media (max-width: 460px) {
+  .ex-book-fields { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .ex-whatsapp { width: 100%; justify-content: flex-start; gap: 7px; }
+  .ex-whatsapp svg:last-child { margin-left: auto; }
+}

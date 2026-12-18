@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPOZY — Official Brand Identity Kit & Design System (Est. 2002)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/brand-tokens.css" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #0F0B0C;
+      color: #F8F6F6;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-wordmark {
+      font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-sans-geometric {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .font-mono-bespoke {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F2DBB2 0%, #E5C08B 35%, #BB9862 70%, #E5C08B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-foil-bg {
+      background: linear-gradient(135deg, #F2DBB2 0%, #E5C08B 40%, #BB9862 80%, #E5C08B 100%);
+    }
+    .hairline-gold {
+      border-color: rgba(229, 192, 139, 0.22);
+    }
+    .damask-pattern {
+      background-color: #0B090A;
+      background-image: radial-gradient(rgba(229, 192, 139, 0.08) 1px, transparent 0);
+      background-size: 10px 10px;
+    }
+    .pick-stitch {
+      border: 1.5px dashed rgba(229, 192, 139, 0.65);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0B0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BB9862;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#E5C08B] selection:text-[#0F0B0C]">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded border border-[#E5C08B]/60 bg-[#141011]/95 px-5 py-3 text-xs font-sans-geometric tracking-widest uppercase text-[#F8F6F6] shadow-2xl backdrop-blur-md">
+    <span class="inline-block h-2 w-2 rotate-45 bg-[#E5C08B]"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b hairline-gold bg-[#0F0B0C]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-4">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5C08B]/50 bg-[#141011]">
+          <span class="font-wordmark text-sm tracking-widest text-[#E5C08B]">EX</span>
+        </div>
+        <div>
+          <span class="font-wordmark text-xl tracking-[0.28em] text-[#E5C08B]">EXPOZY</span>
+          <span class="hidden sm:inline-block ml-3 text-xs font-sans-geometric tracking-[0.25em] text-[#9E968F] uppercase">Brand Identity System • v2.4</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-sans-geometric tracking-[0.2em] uppercase text-[#9E968F]">
+        <a href="#essence" class="hover:text-[#E5C08B] transition">01. Essence</a>
+        <a href="#logos" class="hover:text-[#E5C08B] transition">02. Logos</a>
+        <a href="#maisons" class="hover:text-[#E5C08B] transition">03. 4 Maisons</a>
+        <a href="#colors" class="hover:text-[#E5C08B] transition">04. Palette</a>
+        <a href="#typography" class="hover:text-[#E5C08B] transition">05. Typography</a>
+        <a href="#collateral" class="hover:text-[#E5C08B] transition">06. Bespoke Studio</a>
+      </nav>
+      <a href="./BRAND_GUIDELINES.md" target="_blank" class="rounded border border-[#E5C08B]/60 bg-[#E5C08B]/10 px-4 py-2 text-xs font-sans-geometric font-medium tracking-[0.2em] uppercase text-[#E5C08B] hover:bg-[#E5C08B] hover:text-[#0F0B0C] transition">
+        Brand Book (.MD)
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b hairline-gold py-20 px-6 text-center">
+    <div class="mx-auto max-w-4xl">
+      <p class="font-sans-geometric text-xs tracking-[0.38em] uppercase text-[#BB9862] mb-5">
+        ⸻ &nbsp; EST. 2002 – BESPOKE TAILORING HOUSE &nbsp; ⸻
+      </p>
+      <h1 class="font-wordmark text-6xl sm:text-8xl tracking-[0.28em] gold-gradient-text mb-4 pl-[0.28em]">
+        EXPOZY
+      </h1>
+      <p class="font-editorial text-2xl sm:text-4xl tracking-[0.12em] text-[#F8F6F6] mb-4">
+        THE ART OF <em class="text-[#BB9862] font-normal">DISTINCTION</em>
+      </p>
+      <div class="text-[#BB9862] text-sm tracking-[0.5em] mb-6">⸻ &nbsp; ◇ &nbsp; ⸻</div>
+      <p class="mx-auto max-w-2xl text-base text-[#9E968F] leading-relaxed mb-10">
+        Official Brand Identity Kit, Visual Language & Sartorial Design System for <strong class="text-[#F8F6F6] font-medium">Expozy</strong> (formerly founded as <em class="text-[#E5C08B]">Expozy Creations</em> in 2002) and its four specialized Maisons in Shivaji Nagar, Bengaluru.
+      </p>
+
+      <!-- Quick Brand Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-b hairline-gold py-6 bg-[#141011]/60 rounded-lg">
+        <div>
+          <div class="font-editorial text-3xl text-[#E5C08B]">2002</div>
+          <div class="font-sans-geometric text-xs tracking-[0.2em] uppercase text-[#9E968F] mt-1">Founded (Mackan Rd)</div>
+        </div>
+        <div>
+          <div class="font-editorial text-3xl text-[#E5C08B]">04</div>
+          <div class="font-sans-geometric text-xs tracking-[0.2em] uppercase text-[#9E968F] mt-1">Specialized Maisons</div>
+        </div>
+        <div>
+          <div class="font-editorial text-3xl text-[#E5C08B]">40+</div>
+          <div class="font-sans-geometric text-xs tracking-[0.2em] uppercase text-[#9E968F] mt-1">Master Tailors</div>
+        </div>
+        <div>
+          <div class="font-editorial text-3xl text-[#E5C08B]">10,000+</div>
+          <div class="font-sans-geometric text-xs tracking-[0.2em] uppercase text-[#9E968F] mt-1">Bespoke Creations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Brand Essence & Evolution -->
+  <section id="essence" class="mx-auto max-w-7xl px-6 py-16 border-b hairline-gold">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">01 — Brand Strategy & Heritage</div>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">From <em class="text-[#E5C08B]">Expozy Creations</em> to The House of Expozy</h2>
+      </div>
+      <div class="font-mono-bespoke text-xs text-[#9E968F] border hairline-gold px-3 py-1.5 rounded bg-[#141011]">
+        LEGAL TRADE NAME: EXPOZY CREATIONS • GSTIN: 29AKZPP5692C1ZA
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-7">
+        <div class="font-sans-geometric text-xs tracking-[0.25em] uppercase text-[#E5C08B] mb-3">I. The Heritage Root (2002)</div>
+        <h3 class="font-editorial text-2xl text-[#F8F6F6] mb-3">Democratizing Bespoke Fit</h3>
+        <p class="text-sm text-[#9E968F] leading-relaxed">
+          Established in 2002 on Mackan Road, Shivaji Nagar under the name <strong class="text-[#F8F6F6]">Expozy Creations</strong>, the brand earned a cult following across Bengaluru (and on communities like <code class="text-[#E5C08B]">r/bangalore</code>) as the smart patron's alternative to overpriced commercial showrooms—delivering master-tailored suits, sherwanis, and formals without middleman markups.
+        </p>
+      </div>
+
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-7">
+        <div class="font-sans-geometric text-xs tracking-[0.25em] uppercase text-[#E5C08B] mb-3">II. The Flagship Evolution</div>
+        <h3 class="font-editorial text-2xl text-[#F8F6F6] mb-3">Savile Row Meets Royal India</h3>
+        <p class="text-sm text-[#9E968F] leading-relaxed">
+          With the launch of <strong class="text-[#F8F6F6]">Expozy Tailored Culture</strong> on Narayan Pillai Street, <strong class="text-[#F8F6F6]">Expozy House of Fabric</strong>, and <strong class="text-[#F8F6F6]">Expozy Designer Boutique</strong>, the visual identity elevates into a cohesive luxury fashion house defined by Obsidian Nocturne surfaces, Champagne Gold foil heraldry, and editorial typography.
+        </p>
+      </div>
+
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-7">
+        <div class="font-sans-geometric text-xs tracking-[0.25em] uppercase text-[#E5C08B] mb-3">III. The Human Signature</div>
+        <h3 class="font-editorial text-2xl text-[#F8F6F6] mb-3">"The Feroz Bhai Standard"</h3>
+        <p class="text-sm text-[#9E968F] leading-relaxed">
+          Led by <strong class="text-[#F8F6F6]">Mr. Feroz Khan (Feroz Bhai)</strong> alongside senior masters (<strong class="text-[#F8F6F6]">Faisal, Jamal Bhai, Parvez Master</strong>), Expozy's brand voice is warm, consultative, and reassuring—capable of 24-hour express tailoring or guiding an overseas groom through a live video-call measurement session.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Interactive Logo System & Heraldry -->
+  <section id="logos" class="mx-auto max-w-7xl px-6 py-16 border-b hairline-gold">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">02 — Logo System & Heraldry</div>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">Master Lockups & <em class="text-[#E5C08B]">Sartorial Crest</em></h2>
+      </div>
+      <!-- Canvas Background Switcher -->
+      <div class="flex items-center gap-2 rounded border hairline-gold bg-[#141011] p-1">
+        <button onclick="setLogoCanvas('dark')" id="btn-canvas-dark" class="rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase bg-[#E5C08B] text-[#0F0B0C] font-semibold transition">
+          Nocturne Dark
+        </button>
+        <button onclick="setLogoCanvas('light')" id="btn-canvas-light" class="rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] hover:text-[#F8F6F6] transition">
+          Alabaster Light
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Primary Master Lockup -->
+      <div id="logo-card-master" class="lg:col-span-2 rounded-lg border hairline-gold bg-[#0F0B0C] p-8 flex flex-col justify-between transition-colors duration-300">
+        <div class="flex items-center justify-between text-xs font-sans-geometric tracking-widest uppercase text-[#9E968F] mb-6">
+          <span>Primary Master Brand Lockup</span>
+          <span class="font-mono-bespoke text-[#E5C08B]">Ratio 20:9 • Italiana + Diamond Crest</span>
+        </div>
+
+        <!-- Inline SVG Preview -->
+        <div class="my-auto py-6 flex items-center justify-center">
+          <div class="text-center">
+            <!-- Crest -->
+            <svg class="mx-auto mb-4 h-20 w-20" viewBox="0 0 120 120">
+              <polygon points="60,12 108,60 60,108 12,60" fill="none" stroke="#E5C08B" stroke-width="1.6"/>
+              <polygon points="60,22 98,60 60,98 22,60" fill="none" stroke="#BB9862" stroke-width="0.9" stroke-dasharray="3,2"/>
+              <line x1="60" y1="4" x2="60" y2="116" stroke="#E5C08B" stroke-width="1.2"/>
+              <ellipse cx="60" cy="11" rx="2" ry="4" fill="#0F0B0C" stroke="#E5C08B" stroke-width="1"/>
+              <path d="M44,48 L55,48 M44,60 L53,60 M44,72 L55,72 M44,48 L44,72" stroke="#E5C08B" stroke-width="2" stroke-linecap="square" fill="none"/>
+              <path d="M65,48 L78,72 M78,48 L65,72" stroke="#E5C08B" stroke-width="2" stroke-linecap="square" fill="none"/>
+            </svg>
+            <div class="font-sans-geometric text-xs tracking-[0.42em] uppercase text-[#BB9862] mb-2">
+              EST. 2002 • BESPOKE TAILORING HOUSE
+            </div>
+            <div id="master-wordmark-text" class="font-wordmark text-5xl sm:text-6xl tracking-[0.28em] text-[#E5C08B] pl-[0.28em] mb-2">
+              EXPOZY
+            </div>
+            <div class="text-[#BB9862] text-xs tracking-[0.4em] mb-2">⸻ ◇ ⸻</div>
+            <div id="master-tagline-text" class="font-editorial italic text-xl tracking-[0.18em] text-[#F8F6F6]">
+              The Art of <span class="text-[#BB9862] font-semibold">Distinction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t hairline-gold flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-[#9E968F]">Minimum width: <code class="text-[#E5C08B]">160px</code> digital / <code class="text-[#E5C08B]">45mm</code> print</span>
+          <div class="flex gap-3">
+            <a href="./assets/logos/expozy-master-lockup-dark.svg" download class="rounded border border-[#E5C08B]/50 px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#E5C08B] hover:bg-[#E5C08B] hover:text-[#0F0B0C] transition">
+              Download Dark SVG
+            </a>
+            <a href="./assets/logos/expozy-master-lockup-light.svg" download class="rounded border border-[#E5C08B]/50 px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#E5C08B] hover:bg-[#E5C08B] hover:text-[#0F0B0C] transition">
+              Download Light SVG
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standalone Sartorial Monogram Crest -->
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-8 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs font-sans-geometric tracking-widest uppercase text-[#9E968F] mb-4">
+          <span>Monogram Seal</span>
+          <span class="font-mono-bespoke text-[#E5C08B]">1:1 Avatar / Wax Seal</span>
+        </div>
+
+        <div class="my-auto py-6 flex flex-col items-center justify-center">
+          <img src="./assets/logos/expozy-monogram-crest.svg" alt="Expozy Sartorial Monogram Crest" class="h-44 w-44 rounded-full shadow-2xl border border-[#E5C08B]/30" />
+          <p class="mt-5 text-center text-xs text-[#9E968F] leading-relaxed">
+            Combines the <strong class="text-[#F8F6F6]">45° Sartorial Diamond</strong> (representing the 4 Maisons), <strong class="text-[#F8F6F6]">Pick-Stitch Inner Border</strong>, <strong class="text-[#F8F6F6]">Bespoke Tailor's Needle</strong>, and interlocking <strong class="text-[#E5C08B]">EX</strong> monogram.
+          </p>
+        </div>
+
+        <div class="mt-4 pt-4 border-t hairline-gold flex items-center justify-between">
+          <span class="text-xs text-[#9E968F]">Min size: <code class="text-[#E5C08B]">32px</code></span>
+          <a href="./assets/logos/expozy-monogram-crest.svg" download class="rounded border border-[#E5C08B]/50 px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#E5C08B] hover:bg-[#E5C08B] hover:text-[#0F0B0C] transition">
+            Download Crest SVG
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Brand Architecture: The 4 Maisons -->
+  <section id="maisons" class="mx-auto max-w-7xl px-6 py-16 border-b hairline-gold">
+    <div class="mb-10">
+      <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">03 — Brand Architecture ("Our Maisons")</div>
+      <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">Unified Identity Across <em class="text-[#E5C08B]">Four Specialized Stores</em></h2>
+      <p class="mt-2 text-sm text-[#9E968F] max-w-3xl">
+        Each Shivaji Nagar branch operates as a specialized Maison under the master <strong class="text-[#F8F6F6]">EXPOZY</strong> wordmark, differentiated by its descriptor, metallic sub-brand accent, and nocturnal background tint.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Maison I -->
+      <div class="rounded-lg border border-[#E5C08B]/40 bg-[#0F0B0C] p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="rounded bg-[#E5C08B]/15 px-2.5 py-1 font-sans-geometric text-xs font-semibold tracking-widest uppercase text-[#E5C08B]">Maison I • Flagship Studio</span>
+            <span class="font-mono-bespoke text-xs text-[#9E968F]">+91 94499 06840</span>
+          </div>
+          <img src="./assets/logos/expozy-maison-tailored-culture.svg" alt="Expozy Tailored Culture Logo" class="w-full rounded border hairline-gold mb-5" />
+          <p class="text-sm text-[#9E968F] leading-relaxed mb-4">
+            <strong class="text-[#F8F6F6]">Positioning:</strong> Luxury bespoke menswear studio for custom wedding suits, black-tie tuxedos, royal bandhgalas, hand-embroidered sherwanis, and 1-on-1 personal styling consultations.
+          </p>
+        </div>
+        <div class="pt-4 border-t hairline-gold flex items-center justify-between text-xs">
+          <span class="text-[#9E968F]">📍 109, Narayan Pillai St, Shivaji Nagar</span>
+          <a href="./assets/logos/expozy-maison-tailored-culture.svg" download class="text-[#E5C08B] font-sans-geometric tracking-wider uppercase hover:underline">SVG ↓</a>
+        </div>
+      </div>
+
+      <!-- Maison II -->
+      <div class="rounded-lg border border-[#C89D66]/40 bg-[#141011] p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="rounded bg-[#C89D66]/15 px-2.5 py-1 font-sans-geometric text-xs font-semibold tracking-widest uppercase text-[#C89D66]">Maison II • Heritage Atelier (Est. 2002)</span>
+            <span class="font-mono-bespoke text-xs text-[#9E968F]">+91 98451 36840</span>
+          </div>
+          <img src="./assets/logos/expozy-maison-creations.svg" alt="Expozy Creations Logo" class="w-full rounded border hairline-gold mb-5" />
+          <p class="text-sm text-[#9E968F] leading-relaxed mb-4">
+            <strong class="text-[#F8F6F6]">Positioning:</strong> The founding 2002 tailoring house (<em class="text-[#C89D66]">Expozy Creations</em>). Custom stitching for everyone across all budget tiers—business suits, graduation suits, daily formals, and festive wear.
+          </p>
+        </div>
+        <div class="pt-4 border-t hairline-gold flex items-center justify-between text-xs">
+          <span class="text-[#9E968F]">📍 124, Mackan Rd, Bharati Nagar, Shivaji Nagar</span>
+          <a href="./assets/logos/expozy-maison-creations.svg" download class="text-[#C89D66] font-sans-geometric tracking-wider uppercase hover:underline">SVG ↓</a>
+        </div>
+      </div>
+
+      <!-- Maison III -->
+      <div class="rounded-lg border border-[#D4A359]/40 bg-[#0F1715] p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="rounded bg-[#D4A359]/15 px-2.5 py-1 font-sans-geometric text-xs font-semibold tracking-widest uppercase text-[#D4A359]">Maison III • Textile Emporium</span>
+            <span class="font-mono-bespoke text-xs text-[#9E968F]">+91 90664 07294</span>
+          </div>
+          <img src="./assets/logos/expozy-maison-house-of-fabric.svg" alt="Expozy House of Fabric Logo" class="w-full rounded border hairline-gold mb-5" />
+          <p class="text-sm text-[#9E968F] leading-relaxed mb-4">
+            <strong class="text-[#F8F6F6]">Positioning:</strong> Curated wedding and ethnic textile house offering fine wool, linen, velvet, suede velvet, Japanese kurta fabrics, and zardozi/embroidered sherwani materials.
+          </p>
+        </div>
+        <div class="pt-4 border-t hairline-gold flex items-center justify-between text-xs">
+          <span class="text-[#9E968F]">📍 Narayan Pillai St, Shivaji Nagar</span>
+          <a href="./assets/logos/expozy-maison-house-of-fabric.svg" download class="text-[#D4A359] font-sans-geometric tracking-wider uppercase hover:underline">SVG ↓</a>
+        </div>
+      </div>
+
+      <!-- Maison IV -->
+      <div class="rounded-lg border border-[#DFB59B]/40 bg-[#1C1014] p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="rounded bg-[#DFB59B]/15 px-2.5 py-1 font-sans-geometric text-xs font-semibold tracking-widest uppercase text-[#DFB59B]">Maison IV • Women's Couture</span>
+            <span class="font-mono-bespoke text-xs text-[#9E968F]">+91 76196 14840</span>
+          </div>
+          <img src="./assets/logos/expozy-maison-designer-boutique.svg" alt="Expozy Designer Boutique Logo" class="w-full rounded border hairline-gold mb-5" />
+          <p class="text-sm text-[#9E968F] leading-relaxed mb-4">
+            <strong class="text-[#F8F6F6]">Positioning:</strong> Dedicated to women's ethnic and festive couture—designer kurtis, authentic Pakistani suits, festive co-ord sets, and stitched/semi-stitched/unstitched ensembles.
+          </p>
+        </div>
+        <div class="pt-4 border-t hairline-gold flex items-center justify-between text-xs">
+          <span class="text-[#9E968F]">📍 Shop 9, Balaji Complex, 214 Narayan Pillai St</span>
+          <a href="./assets/logos/expozy-maison-designer-boutique.svg" download class="text-[#DFB59B] font-sans-geometric tracking-wider uppercase hover:underline">SVG ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Interactive Color Palette & Material System -->
+  <section id="colors" class="mx-auto max-w-7xl px-6 py-16 border-b hairline-gold">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">04 — Color System & Print Specifications</div>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">Nocturne Velvet & <em class="text-[#E5C08B]">Champagne Zari</em></h2>
+      </div>
+      <p class="text-xs font-sans-geometric tracking-widest uppercase text-[#E5C08B]">
+        Click any swatch to copy HEX code
+      </p>
+    </div>
+
+    <!-- Swatch Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Imperial Champagne Gold -->
+      <div onclick="copyToken('#E5C08B', 'Imperial Champagne Gold')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#E5C08B] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#E5C08B</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Imperial Champagne</div>
+          <div class="text-xs text-[#E5C08B] font-sans-geometric tracking-wider uppercase mt-0.5">Primary Brand Gold</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 229, 192, 139</div>
+            <div>CMYK: 11, 24, 48, 2</div>
+            <div>Foil: Pantone 871 C Metallic</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burnished Brass -->
+      <div onclick="copyToken('#BB9862', 'Burnished Brass')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#BB9862] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#BB9862</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Burnished Brass</div>
+          <div class="text-xs text-[#BB9862] font-sans-geometric tracking-wider uppercase mt-0.5">Editorial Italic Accent</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 187, 152, 98</div>
+            <div>CMYK: 25, 38, 65, 10</div>
+            <div>Foil: Pantone 872 C Metallic</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silk Champagne -->
+      <div onclick="copyToken('#F2DBB2', 'Silk Champagne')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#F2DBB2] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#F2DBB2</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Silk Champagne</div>
+          <div class="text-xs text-[#F2DBB2] font-sans-geometric tracking-wider uppercase mt-0.5">Hover & Specular Shimmer</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 242, 219, 178</div>
+            <div>CMYK: 5, 13, 31, 0</div>
+            <div>Pantone: 7506 C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antique Amber -->
+      <div onclick="copyToken('#E3A856', 'Antique Amber')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#E3A856] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#E3A856</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Antique Amber</div>
+          <div class="text-xs text-[#E3A856] font-sans-geometric tracking-wider uppercase mt-0.5">Interactive Active Gold</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 227, 168, 86</div>
+            <div>CMYK: 11, 35, 72, 1</div>
+            <div>Pantone: 7555 C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nocturne Espresso -->
+      <div onclick="copyToken('#0F0B0C', 'Nocturne Espresso')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#0F0B0C] border-b hairline-gold flex items-end justify-between p-3 text-[#F8F6F6]">
+          <span class="font-mono-bespoke text-xs font-semibold">#0F0B0C</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider text-[#E5C08B] opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Nocturne Espresso</div>
+          <div class="text-xs text-[#9E968F] font-sans-geometric tracking-wider uppercase mt-0.5">Primary Brand Canvas</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 15, 11, 12</div>
+            <div>CMYK: 70, 72, 65, 85</div>
+            <div>Stock: 450gsm Cotton Black</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Velvet Charcoal -->
+      <div onclick="copyToken('#141011', 'Velvet Charcoal')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#141011] border-b hairline-gold flex items-end justify-between p-3 text-[#F8F6F6]">
+          <span class="font-mono-bespoke text-xs font-semibold">#141011</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider text-[#E5C08B] opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Velvet Charcoal</div>
+          <div class="text-xs text-[#9E968F] font-sans-geometric tracking-wider uppercase mt-0.5">Elevated Card Surface</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 20, 16, 17</div>
+            <div>CMYK: 68, 70, 62, 80</div>
+            <div>Stock: Rigid Sherwani Box</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alabaster Silk -->
+      <div onclick="copyToken('#F8F6F6', 'Alabaster Silk')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#F8F6F6] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#F8F6F6</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Alabaster Silk</div>
+          <div class="text-xs text-[#9E968F] font-sans-geometric tracking-wider uppercase mt-0.5">Primary Editorial Text</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 248, 246, 246</div>
+            <div>CMYK: 2, 3, 2, 0</div>
+            <div>Pantone: 663 C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raw Unbleached Linen -->
+      <div onclick="copyToken('#EFECE6', 'Raw Unbleached Linen')" class="cursor-pointer group rounded-lg border hairline-gold bg-[#141011] overflow-hidden hover:border-[#E5C08B] transition">
+        <div class="h-28 bg-[#EFECE6] flex items-end justify-between p-3 text-[#0F0B0C]">
+          <span class="font-mono-bespoke text-xs font-semibold">#EFECE6</span>
+          <span class="text-xs font-sans-geometric uppercase tracking-wider opacity-0 group-hover:opacity-100 transition">Copy</span>
+        </div>
+        <div class="p-4">
+          <div class="font-editorial text-xl text-[#F8F6F6]">Raw Linen Docket</div>
+          <div class="text-xs text-[#9E968F] font-sans-geometric tracking-wider uppercase mt-0.5">Measurement Card Stock</div>
+          <div class="mt-3 space-y-1 font-mono-bespoke text-xs text-[#9E968F]">
+            <div>RGB: 239, 236, 230</div>
+            <div>CMYK: 5, 6, 10, 0</div>
+            <div>Stock: 300gsm Textured Linen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Interactive Typography System -->
+  <section id="typography" class="mx-auto max-w-7xl px-6 py-16 border-b hairline-gold">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">05 — Typography System</div>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">Editorial Serifs & <em class="text-[#E5C08B]">Geometric Precision</em></h2>
+      </div>
+      <div class="w-full sm:w-80">
+        <label class="block text-xs font-sans-geometric tracking-widest uppercase text-[#9E968F] mb-1">Live Type Specimen Tester:</label>
+        <input id="type-tester-input" type="text" value="Crafting Distinction Since 2002" oninput="updateTypeSpecimens(this.value)" class="w-full rounded border hairline-gold bg-[#141011] px-3 py-2 text-sm text-[#F8F6F6] focus:border-[#E5C08B] focus:outline-none" />
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Font 1: Italiana -->
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline-gold pb-4 mb-5">
+          <div>
+            <span class="font-sans-geometric text-xs font-semibold tracking-[0.25em] uppercase text-[#E5C08B]">01. Display & Brand Wordmark</span>
+            <h3 class="font-editorial text-2xl text-[#F8F6F6]">Italiana (Regular 400)</h3>
+          </div>
+          <span class="font-mono-bespoke text-xs text-[#9E968F]">Tracking: +0.28em • Uppercase Only • Wordmark & Numerals</span>
+        </div>
+        <div id="specimen-italiana" class="font-wordmark text-3xl sm:text-5xl tracking-[0.24em] uppercase text-[#E5C08B] break-words">
+          CRAFTING DISTINCTION SINCE 2002
+        </div>
+      </div>
+
+      <!-- Font 2: Cormorant Garamond -->
+      <div class="rounded-lg border hairline-gold bg-[#141011] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline-gold pb-4 mb-5">
+          <div>
+            <span class="font-sans-geometric text-xs font-semibold tracking-[0.25em] uppercase text-[#E5C08B]">02. Editorial Headlines & Storytelling</span>
+            <h3 class="font-editorial text-2xl text-[#F8F6F6]">Cormorant Garamond (Regular 400 / Italic 400i / SemiBold 600)</h3>
+          </div>
+          <span class="font-mono-bespoke text-xs text-[#9E968F]">Line-Height: 1.15 • Roman + #BB9862 Italic Emphasis</span>
+        </div>
+        <div id="specimen-cormorant" class="font-editorial text-3xl sm:text-5xl text-[#F8F6F6] break-words">
+          Crafting <em class="text-[#BB9862]">Distinction</em> Since 2002
+        </div>
+      </div>
+
+      <!-- Font 3: Montserrat & DM Sans -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-lg border hairline-gold bg-[#141011] p-6">
+          <div class="border-b hairline-gold pb-3 mb-4">
+            <span class="font-sans-geometric text-xs font-semibold tracking-[0.25em] uppercase text-[#E5C08B]">03. Geometric UI & Eyebrows</span>
+            <h3 class="font-editorial text-xl text-[#F8F6F6]">Montserrat (500 / 600)</h3>
+          </div>
+          <div id="specimen-montserrat" class="font-sans-geometric text-sm tracking-[0.3em] uppercase text-[#F8F6F6]">
+            CRAFTING DISTINCTION SINCE 2002
+          </div>
+          <p class="mt-3 text-xs text-[#9E968F]">Used for navigation bars, Maison sub-brand lockups, section eyebrows, and CTA buttons.</p>
+        </div>
+
+        <div class="rounded-lg border hairline-gold bg-[#141011] p-6">
+          <div class="border-b hairline-gold pb-3 mb-4">
+            <span class="font-sans-geometric text-xs font-semibold tracking-[0.25em] uppercase text-[#E5C08B]">04. Body Copy & Bespoke Dockets</span>
+            <h3 class="font-editorial text-xl text-[#F8F6F6]">DM Sans + IBM Plex Mono</h3>
+          </div>
+          <p id="specimen-dmsans" class="text-base text-[#F8F6F6] leading-relaxed mb-2">
+            Crafting Distinction Since 2002 — Every garment is cut, basted, and hand-finished by our 40+ master tailors in Shivaji Nagar, Bengaluru.
+          </p>
+          <div class="font-mono-bespoke text-xs text-[#BB9862]">
+            DOCKET #EXP-2026-109 • CHEST: 42.0" • WAIST: 34.5" • LAPEL: PEAK 3.75"
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Interactive Bespoke Label & Collateral Customizer -->
+  <section id="collateral" class="mx-auto max-w-7xl px-6 py-16">
+    <div class="mb-10">
+      <div class="font-sans-geometric text-xs tracking-[0.35em] uppercase text-[#BB9862] mb-2">06 — Physical Collateral & Interactive Bespoke Studio</div>
+      <h2 class="font-editorial text-4xl sm:text-5xl text-[#F8F6F6]">Inside-Jacket Woven Label & <em class="text-[#E5C08B]">Packaging Suite</em></h2>
+    </div>
+
+    <!-- Interactive Woven Suit Label Customizer -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
+      <!-- Controls -->
+      <div class="lg:col-span-5 rounded-lg border hairline-gold bg-[#141011] p-6 space-y-5">
+        <div class="font-sans-geometric text-xs font-semibold tracking-[0.25em] uppercase text-[#E5C08B]">
+          Live Bespoke Woven Label Generator
+        </div>
+        <p class="text-xs text-[#9E968F] leading-relaxed">
+          Every Expozy custom suit and sherwani carries a personalized inside-pocket jacquard woven label. Test how a patron's name and Maison selection appear on the woven damask label:
+        </p>
+
+        <div>
+          <label class="block text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] mb-1.5">Patron / Client Name</label>
+          <input id="input-patron-name" type="text" value="Mr. Aarav Singhania" oninput="updateWovenLabel()" class="w-full rounded border hairline-gold bg-[#0F0B0C] px-3.5 py-2 text-sm text-[#F8F6F6] focus:border-[#E5C08B] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] mb-1.5">Select Maison</label>
+          <select id="select-maison" onchange="updateWovenLabel()" class="w-full rounded border hairline-gold bg-[#0F0B0C] px-3.5 py-2 text-sm text-[#F8F6F6] focus:border-[#E5C08B] focus:outline-none">
+            <option value="TAILORED CULTURE|MAISON NO. 109 • NARAYAN PILLAI ST">Expozy Tailored Culture (Flagship)</option>
+            <option value="CREATIONS|HERITAGE ATELIER • 124 MACKAN RD">Expozy Creations (Est. 2002)</option>
+            <option value="HOUSE OF FABRIC|FINE TEXTILES & ZARI EMPORIUM">Expozy House of Fabric</option>
+            <option value="DESIGNER BOUTIQUE|COUTURE FOR WOMEN • 214 NARAYAN PILLAI">Expozy Designer Boutique</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] mb-1.5">Fabric / Cut Spec</label>
+            <input id="input-fabric-spec" type="text" value="SUPER 130s MERINO WOOL" oninput="updateWovenLabel()" class="w-full rounded border hairline-gold bg-[#0F0B0C] px-3 py-2 text-xs font-mono-bespoke text-[#E5C08B] focus:border-[#E5C08B] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] mb-1.5">Master Tailor Sign-off</label>
+            <input id="input-master-sign" type="text" value="FEROZ BHAI • MASTER CUT" oninput="updateWovenLabel()" class="w-full rounded border hairline-gold bg-[#0F0B0C] px-3 py-2 text-xs font-mono-bespoke text-[#E5C08B] focus:border-[#E5C08B] focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Woven Label Render -->
+      <div class="lg:col-span-7">
+        <div class="damask-pattern rounded-xl p-6 sm:p-10 shadow-2xl border border-[#E5C08B]/30 relative">
+          <div class="pick-stitch rounded-lg p-6 sm:p-8 text-center relative">
+            <!-- Corner Tack Stitches -->
+            <span class="absolute top-1.5 left-1.5 h-3 w-3 border-t-2 border-l-2 border-[#E5C08B]"></span>
+            <span class="absolute top-1.5 right-1.5 h-3 w-3 border-t-2 border-r-2 border-[#E5C08B]"></span>
+            <span class="absolute bottom-1.5 left-1.5 h-3 w-3 border-b-2 border-l-2 border-[#E5C08B]"></span>
+            <span class="absolute bottom-1.5 right-1.5 h-3 w-3 border-b-2 border-r-2 border-[#E5C08B]"></span>
+
+            <div class="font-sans-geometric text-xs tracking-[0.4em] uppercase text-[#BB9862] mb-2">
+              ⸻ &nbsp; EST. 2002 • SHIVAJI NAGAR, BENGALURU &nbsp; ⸻
+            </div>
+            <div class="font-wordmark text-5xl sm:text-6xl tracking-[0.28em] gold-gradient-text pl-[0.28em] mb-1">
+              EXPOZY
+            </div>
+            <div id="label-maison-title" class="font-sans-geometric text-xs sm:text-sm tracking-[0.45em] uppercase text-[#F8F6F6] mb-5">
+              TAILORED CULTURE
+            </div>
+
+            <!-- Inner Woven Cartouche -->
+            <div class="mx-auto max-w-md rounded border border-[#BB9862]/50 bg-[#080607]/90 px-6 py-4 mb-5">
+              <div class="font-editorial italic text-sm text-[#BB9862] tracking-wider mb-1">
+                Handcrafted &amp; Tailored Exclusively For
+              </div>
+              <div id="label-patron-name" class="font-editorial italic font-semibold text-2xl sm:text-3xl text-[#F2DBB2] tracking-widest">
+                Mr. Aarav Singhania
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-bespoke tracking-widest text-[#9E968F] pt-2 border-t border-[#E5C08B]/20">
+              <span id="label-fabric-spec">SUPER 130s MERINO WOOL</span>
+              <span class="text-[#E5C08B]">◇</span>
+              <span id="label-master-sign">FEROZ BHAI • MASTER CUT</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs text-[#9E968F]">
+          <span>Spec: 120mm × 52mm High-Density Black Satin Damask + Champagne Lurex Thread</span>
+          <a href="./assets/logos/expozy-woven-suit-label.svg" download class="text-[#E5C08B] font-sans-geometric tracking-wider uppercase hover:underline">Download Label SVG ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Physical Collateral Flatlay Showcase -->
+    <div class="rounded-xl border hairline-gold bg-[#141011] overflow-hidden shadow-2xl">
+      <div class="p-6 sm:p-8 border-b hairline-gold flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="font-sans-geometric text-xs tracking-[0.25em] uppercase text-[#E5C08B]">Physical Touchpoints & Packaging Presentation</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#F8F6F6] mt-1">Bespoke Measurement Docket, Foil Hangtag, Woven Label & Swatch Book</h3>
+        </div>
+        <span class="font-mono-bespoke text-xs text-[#9E968F]">Kurz Luxor 385 Gold Foil • 450gsm Obsidian Cotton • 300gsm Raw Linen</span>
+      </div>
+      <img src="./assets/mockups/expozy_brand_collateral_mockup.jpg" alt="Expozy Luxury Brand Collateral Mockup" class="w-full object-cover max-h-[600px]" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t hairline-gold bg-[#0A0708] py-12 px-6 text-center">
+    <div class="mx-auto max-w-4xl">
+      <div class="font-wordmark text-3xl tracking-[0.28em] text-[#E5C08B] pl-[0.28em] mb-2">EXPOZY</div>
+      <div class="font-editorial italic text-lg text-[#BB9862] mb-4">The Art of Distinction • Est. 2002</div>
+      <p class="text-xs font-sans-geometric tracking-[0.2em] uppercase text-[#9E968F]">
+        Expozy Tailored Culture • Expozy Creations • Expozy House of Fabric • Expozy Designer Boutique
+      </p>
+      <p class="mt-2 text-xs text-[#6E655F]">
+        Narayan Pillai Street &amp; Mackan Road, Bharati Nagar, Shivaji Nagar, Bengaluru – 560001
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyToken(hex, name) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hex);
+      }
+      showToast(`Copied ${name} (${hex})`);
+    }
+
+    function setLogoCanvas(mode) {
+      const card = document.getElementById('logo-card-master');
+      const wordmark = document.getElementById('master-wordmark-text');
+      const tagline = document.getElementById('master-tagline-text');
+      const btnDark = document.getElementById('btn-canvas-dark');
+      const btnLight = document.getElementById('btn-canvas-light');
+
+      if (mode === 'light') {
+        card.style.backgroundColor = '#F8F6F6';
+        wordmark.style.color = '#0F0B0C';
+        tagline.style.color = '#141011';
+        btnLight.className = 'rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase bg-[#E5C08B] text-[#0F0B0C] font-semibold transition';
+        btnDark.className = 'rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] hover:text-[#F8F6F6] transition';
+      } else {
+        card.style.backgroundColor = '#0F0B0C';
+        wordmark.style.color = '#E5C08B';
+        tagline.style.color = '#F8F6F6';
+        btnDark.className = 'rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase bg-[#E5C08B] text-[#0F0B0C] font-semibold transition';
+        btnLight.className = 'rounded px-3 py-1.5 text-xs font-sans-geometric tracking-wider uppercase text-[#9E968F] hover:text-[#F8F6F6] transition';
+      }
+    }
+
+    function updateTypeSpecimens(val) {
+      const text = val.trim() || 'The Art of Distinction';
+      document.getElementById('specimen-italiana').textContent = text.toUpperCase();
+      const words = text.split(' ');
+      if (words.length > 1) {
+        const secondWord = words[1];
+        words[1] = `<em class="text-[#BB9862]">${secondWord}</em>`;
+        document.getElementById('specimen-cormorant').innerHTML = words.join(' ');
+      } else {
+        document.getElementById('specimen-cormorant').textContent = text;
+      }
+      document.getElementById('specimen-montserrat').textContent = text.toUpperCase();
+      document.getElementById('specimen-dmsans').textContent = `${text} — Every garment is cut, basted, and hand-finished by our 40+ master tailors in Shivaji Nagar, Bengaluru.`;
+    }
+
+    function updateWovenLabel() {
+      const patron = document.getElementById('input-patron-name').value || 'Mr. Sartorial Patron';
+      const maisonRaw = document.getElementById('select-maison').value.split('|');
+      const fabric = document.getElementById('input-fabric-spec').value || '100% BESPOKE';
+      const master = document.getElementById('input-master-sign').value || 'MASTER TAILORED';
+
+      document.getElementById('label-patron-name').textContent = patron;
+      document.getElementById('label-maison-title').textContent = maisonRaw[0];
+      document.getElementById('label-fabric-spec').textContent = fabric.toUpperCase();
+      document.getElementById('label-master-sign').textContent = master.toUpperCase();
+    }
+  </script>
+</body>
+</html>

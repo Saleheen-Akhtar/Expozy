@@ -1,0 +1,142 @@
+/**
+ * ============================================================================
+ * EXPOZY — MASTER BRAND DESIGN TOKENS (CSS)
+ * Est. 2002 • Bespoke Tailoring House • Shivaji Nagar, Bengaluru
+ * "The Art of Distinction"
+ * ============================================================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --------------------------------------------------------------------------
+   * 1. CORE NOCTURNE SURFACES (Primary Dark Editorial Palette)
+   * -------------------------------------------------------------------------- */
+  --expozy-bg-obsidian: #000000;          /* Pure Obsidian Runway Backdrop */
+  --expozy-bg-nocturne: #0F0B0C;          /* Primary Brand Canvas (Warm Espresso Black) */
+  --expozy-bg-velvet: #141011;            /* Elevated Card / Atelier Surface */
+  --expozy-bg-slate: #1E181A;             /* Interactive Surface / Hover State */
+
+  /* --------------------------------------------------------------------------
+   * 2. METALLIC GOLD & ZARI ACCENTS (Signature Brand Palette)
+   * -------------------------------------------------------------------------- */
+  --expozy-gold-imperial: #E5C08B;        /* Primary Champagne Gold (Headings, Primary CTA, Crest) */
+  --expozy-gold-burnished: #BB9862;       /* Secondary Burnished Brass (Inline Italic Highlights, Borders) */
+  --expozy-gold-amber: #E3A856;           /* Active / Link Hover Gold */
+  --expozy-gold-silk: #F2DBB2;            /* Highlight Foil / Button Hover Shimmer */
+  --expozy-gold-deep: #8C6B3B;            /* Accessible Dark Gold for Light Backgrounds */
+
+  /* --------------------------------------------------------------------------
+   * 3. SILK & LINEN NEUTRALS (Typography & Light Mode Surfaces)
+   * -------------------------------------------------------------------------- */
+  --expozy-silk-alabaster: #F8F6F6;       /* Primary Light Text / Light Mode Canvas */
+  --expozy-silk-blush: #F2E8EF;           /* Subtle Hairline Rule / Divider Tint */
+  --expozy-linen-raw: #EFECE6;            /* Bespoke Docket Card & Stationery Stock */
+  --expozy-text-muted: #9E968F;           /* Warm Pewter Secondary Copy */
+  --expozy-text-subtle: #6E655F;          /* Captions & Metadata */
+
+  /* --------------------------------------------------------------------------
+   * 4. MAISON SUB-BRAND SIGNATURE ACCENTS
+   * -------------------------------------------------------------------------- */
+  --expozy-maison-tailored-culture: #E5C08B; /* Maison I: Imperial Champagne Gold */
+  --expozy-maison-creations: #C89D66;        /* Maison II: Heritage Brass (Est. 2002) */
+  --expozy-maison-fabric-gold: #D4A359;      /* Maison III: Royal Zari Bronze */
+  --expozy-maison-fabric-bg: #0F1715;        /* Maison III: Mughal Emerald Nocturne */
+  --expozy-maison-boutique-rose: #DFB59B;    /* Maison IV: Rose Champagne Silk */
+  --expozy-maison-boutique-bg: #1C1014;      /* Maison IV: Rosewood Velvet Nocturne */
+
+  /* --------------------------------------------------------------------------
+   * 5. METALLIC GRADIENTS & BORDERS
+   * -------------------------------------------------------------------------- */
+  --expozy-gradient-foil: linear-gradient(135deg, #F2DBB2 0%, #E5C08B 35%, #BB9862 70%, #E5C08B 100%);
+  --expozy-gradient-surface: linear-gradient(180deg, #141011 0%, #0F0B0C 100%);
+  --expozy-border-hairline: 1px solid rgba(229, 192, 139, 0.22);
+  --expozy-border-featured: 1px solid rgba(229, 192, 139, 0.55);
+
+  /* --------------------------------------------------------------------------
+   * 6. TYPOGRAPHY SYSTEM
+   * -------------------------------------------------------------------------- */
+  --expozy-font-wordmark: 'Italiana', 'Didot', 'Bodoni MT', Georgia, serif;
+  --expozy-font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --expozy-font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --expozy-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --expozy-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* --------------------------------------------------------------------------
+   * 7. ELEVATION & SHADOWS
+   * -------------------------------------------------------------------------- */
+  --expozy-shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 1px rgba(229, 192, 139, 0.3);
+  --expozy-shadow-gold-glow: 0 8px 28px rgba(229, 192, 139, 0.16);
+}
+
+/* ============================================================================
+ * REUSABLE BRAND COMPONENT CLASSES
+ * ============================================================================ */
+
+.expozy-wordmark {
+  font-family: var(--expozy-font-wordmark);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  background: var(--expozy-gradient-foil);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.expozy-eyebrow {
+  font-family: var(--expozy-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--expozy-gold-burnished);
+}
+
+.expozy-heading-editorial {
+  font-family: var(--expozy-font-editorial);
+  font-weight: 400;
+  color: var(--expozy-silk-alabaster);
+  line-height: 1.15;
+}
+
+.expozy-heading-editorial em {
+  font-style: italic;
+  color: var(--expozy-gold-burnished);
+}
+
+.expozy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-family: var(--expozy-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--expozy-bg-nocturne);
+  background: var(--expozy-gold-imperial);
+  border: 1px solid var(--expozy-gold-imperial);
+  transition: all 0.25s ease;
+}
+
+.expozy-btn-primary:hover {
+  background: var(--expozy-gold-silk);
+  border-color: var(--expozy-gold-silk);
+  box-shadow: var(--expozy-shadow-gold-glow);
+}
+
+
+/* ============================================================================
+ * 8. "THE BEIGE EDIT" — WARM SARTORIAL WEBSITE PALETTE (Expozy Tailored Culture)
+ * ============================================================================ */
+:root {
+  --expozy-tc-cream: #EDE6DA;          /* Warm Neoclassical Wainscoting Cream */
+  --expozy-tc-alabaster: #F6F2EB;      /* Ivory Silk Section Surface */
+  --expozy-tc-camel: #C4A784;          /* Camel Double-Breasted Wool */
+  --expozy-tc-camel-deep: #A68660;     /* Burnished Camel Accent */
+  --expozy-tc-espresso: #1E100C;       /* Deep Roast Espresso Pyramid & Typography */
+  --expozy-tc-mahogany: #271510;       /* Rich Mahogany Card Surface */
+  --expozy-tc-oxblood: #4D191D;        /* Burgundy / Oxblood Silk Tie Accent */
+  --expozy-tc-mocha: #69564A;          /* Warm Mocha Secondary Copy */
+  --expozy-tc-border: #D2C5B2;         /* Architectural Molding Rule */
+}

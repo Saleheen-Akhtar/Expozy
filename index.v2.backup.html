@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expozy Tailored Culture — One Standard. Every Occasion of Life. | Est. 2002</title>
+  <meta name="description" content="Expozy Tailored Culture — Crafting distinction through fabrics, where heritage meets haute couture, tailored to perfection. Bespoke suits, tuxedos, sherwanis, and bandhgalas in Shivaji Nagar, Bengaluru since 2002." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #EDE6DA;
+      --bg-alabaster: #F6F2EB;
+      --camel-wool: #C4A784;
+      --camel-deep: #A68660;
+      --espresso-dark: #1E100C;
+      --espresso-panel: #271510;
+      --oxblood-tie: #4D191D;
+      --cognac-accent: #C85A24;
+      --mocha-muted: #69564A;
+      --taupe-border: #D2C5B2;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: var(--espresso-dark);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-didone {
+      font-family: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-geometric {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .font-display-wide {
+      font-family: 'Montserrat', 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      transform: scaleX(1.06);
+    }
+
+    .font-mono-label {
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    }
+
+    /* ========================================================================
+       STEPPED V-CASCADE PRODUCT CARD & INTERACTIVE WARDROBE MICRO-INTERACTIONS
+       ======================================================================== */
+    .cascade-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E3DC;
+      box-shadow: 0 6px 20px rgba(30, 16, 12, 0.04);
+      transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.28s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cascade-card:hover {
+      transform: translateY(-12px) scale(1.035);
+      border-color: #1E100C;
+      box-shadow: 0 22px 44px rgba(30, 16, 12, 0.14);
+      z-index: 45 !important;
+    }
+    .cascade-card:active {
+      transform: translateY(-6px) scale(0.99);
+    }
+    .cascade-card.is-active {
+      border: 2px solid #B8652A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+      box-shadow: 0 18px 38px rgba(184, 101, 42, 0.20), 0 0 0 3px rgba(184, 101, 42, 0.10);
+      transform: translateY(-8px);
+      z-index: 35 !important;
+    }
+    .cascade-card .card-img-wrap img {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cascade-card:hover .card-img-wrap img {
+      transform: scale(1.07);
+    }
+    .cascade-card .card-try-badge {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cascade-card:hover .card-try-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .cascade-card.is-active .card-try-badge {
+      opacity: 1;
+      transform: translateY(0);
+      background-color: #B8652A;
+      color: #FFFFFF;
+    }
+
+    /* Stacked Central Gentleman Cutout Layers for Zero-Flicker Crossfade */
+    .hero-model-layer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) scale(0.985) translateY(8px);
+      opacity: 0;
+      filter: blur(4px) drop-shadow(0 14px 28px rgba(30, 16, 12, 0.08));
+      transition:
+        opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.42s ease;
+      pointer-events: none;
+      will-change: opacity, transform, filter;
+    }
+    .hero-model-layer.is-wearing {
+      opacity: 1;
+      transform: translateX(-50%) scale(1) translateY(0);
+      filter: blur(0px) drop-shadow(0 18px 34px rgba(30, 16, 12, 0.13));
+    }
+
+    /* Subtle Shimmer Sweep when Switching Outfits */
+    @keyframes tailorSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+      35% { opacity: 0.55; }
+      100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
+    }
+    .shimmer-active {
+      animation: tailorSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Quick Swatch Pill States */
+    .swatch-pill {
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .swatch-pill:hover {
+      transform: translateY(-2px);
+      border-color: #1E100C;
+    }
+    .swatch-pill.is-active {
+      background-color: #1E100C;
+      color: #F6F2EB;
+      border-color: #1E100C;
+      box-shadow: 0 8px 20px rgba(30, 16, 12, 0.16);
+    }
+
+    /* Subtle Architectural Grid Backdrop in Hero */
+    .hero-studio-grid {
+      background-size: 10% 100%;
+      background-image: linear-gradient(to right, rgba(210, 197, 178, 0.18) 1px, transparent 1px);
+    }
+
+    /* Editorial Lookbook Diagonal Split-Grid Clip Paths */
+    .wainscoting-bg {
+      background-color: #E7DFD3;
+      background-image:
+        linear-gradient(to right, rgba(166, 134, 96, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(166, 134, 96, 0.14) 1px, transparent 1px);
+      background-size: 120px 160px;
+    }
+    .clip-left-portrait { clip-path: polygon(0% 0%, 26% 0%, 77% 40%, 9% 100%, 0% 100%); }
+    .clip-top-right-lapel { clip-path: polygon(26% 0%, 100% 0%, 100% 58%, 26% 0%); }
+    .clip-top-espresso-wedge { clip-path: polygon(26% 0%, 66% 0%, 48% 21%); }
+    .clip-mid-right-pocket { clip-path: polygon(77% 40%, 100% 58%, 100% 60%, 63% 78%, 46% 67%); }
+    .clip-bottom-right-watch { clip-path: polygon(63% 78%, 100% 60%, 100% 100%, 96% 100%); }
+    .clip-bottom-espresso-pyramid { clip-path: polygon(46% 67%, 96% 100%, 9% 100%); }
+
+    ::-webkit-scrollbar { width: 7px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #1E100C; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1E100C] selection:text-[#F6F2EB]">
+
+  <!-- ========================================================================
+       MINIMAL 3-COLUMN HEADER BAR (Exact Switchblade Reference Layout)
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-[#EAE5DD] bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-10 py-3.5">
+
+      <!-- Left: Minimalist Navigation Links -->
+      <nav class="flex items-center gap-5 sm:gap-7 font-geometric text-[11px] font-semibold tracking-[0.08em] uppercase">
+        <a href="#home" class="flex items-center gap-1.5 text-[#B8652A] font-bold">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#B8652A]"></span>
+          HOME
+        </a>
+        <a href="#services" class="text-[#1E100C] hover:text-[#B8652A] transition">BESPOKE</a>
+        <a href="#lookbook" class="hidden md:inline-block text-[#1E100C] hover:text-[#B8652A] transition">THE BEIGE EDIT</a>
+        <a href="#maisons" class="hidden sm:inline-block text-[#1E100C] hover:text-[#B8652A] transition">4 MAISONS</a>
+        <a href="#testimonials" class="hidden lg:inline-block text-[#1E100C] hover:text-[#B8652A] transition">REVIEWS</a>
+      </nav>
+
+      <!-- Center: Sartorial Needle Star Icon + Bold Wide Wordmark (✦ EXPOZY™) -->
+      <a href="#home" class="flex items-center gap-2 group">
+        <svg class="h-6 w-6 text-[#1E100C] group-hover:rotate-90 transition duration-500" viewBox="0 0 32 32" fill="none">
+          <path d="M16 1L18.4 13.6L31 16L18.4 18.4L16 31L13.6 18.4L1 16L13.6 13.6L16 1Z" fill="currentColor"/>
+          <circle cx="16" cy="16" r="2" fill="#FFFFFF"/>
+        </svg>
+        <span class="font-geometric font-black text-base sm:text-lg tracking-[0.18em] uppercase text-[#1E100C]">
+          EXPOZY<sup class="text-[9px] font-semibold tracking-normal ml-0.5">TM</sup>
+        </span>
+      </a>
+
+      <!-- Right: Signature Pill/Rounded Action Button with White Emblem Box Inside -->
+      <a href="#contact" class="group inline-flex items-center gap-3 rounded-md bg-[#B8652A] hover:bg-[#1E100C] pl-4 pr-1.5 py-1.5 text-white transition duration-300 shadow-sm">
+        <span class="font-geometric text-[11px] font-semibold tracking-[0.1em] uppercase">
+          BOOK FITTING
+        </span>
+        <span class="flex h-6 w-6 items-center justify-center rounded bg-white text-[#1E100C] group-hover:rotate-90 transition duration-300">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L18.2 13.8L30 16L18.2 18.2L16 30L13.8 18.2L2 16L13.8 13.8L16 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION — INTERACTIVE BESPOKE WARDROBE V-CASCADE
+       Click any of the 10 stepped cards or 6 fabric pills to dress the model!
+       ======================================================================== -->
+  <section id="home" class="relative w-full bg-white hero-studio-grid overflow-hidden border-b border-[#EAE5DD] pt-6 sm:pt-9">
+
+    <!-- Upper-Center Bold Two-Line Headline + Interactive Swatch Bar -->
+    <div class="mx-auto max-w-5xl px-4 text-center relative z-30">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-1 mb-3 shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-[#B8652A] animate-pulse"></span>
+        <span class="font-mono-label text-[10px] font-medium tracking-[0.18em] uppercase text-[#1E100C]">
+          Interactive Virtual Fitting • Click Any Card to Change Outfit
+        </span>
+      </div>
+
+      <h1 class="font-display-wide text-3xl sm:text-5xl md:text-6xl lg:text-[62px] uppercase text-[#111111] leading-[1.03] tracking-tight">
+        ONE STANDARD.<br />
+        EVERY OCCASION OF LIFE.
+      </h1>
+
+      <p class="mt-2.5 font-mono-label text-[11px] tracking-[0.2em] uppercase text-[#69564A]">
+        EST. 2002 • SHIVAJI NAGAR, BENGALURU — 6 SIGNATURE BESPOKE SILHOUETTES
+      </p>
+
+      <!-- Quick Atelier Fabric Swatch Selector Pills -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="selectHeroOutfit('camel')" data-swatch="camel"
+                class="swatch-pill is-active inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#C4A784] border border-black/20"></span>
+          <span>01 Camel DB</span>
+        </button>
+        <button type="button" onclick="selectHeroOutfit('sherwani')" data-swatch="sherwani"
+                class="swatch-pill inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#EFE6D5] border border-[#A68660]"></span>
+          <span>02 Royal Sherwani</span>
+        </button>
+        <button type="button" onclick="selectHeroOutfit('tuxedo')" data-swatch="tuxedo"
+                class="swatch-pill inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#1C1C21] border border-black/20"></span>
+          <span>03 Black-Tie Tuxedo</span>
+        </button>
+        <button type="button" onclick="selectHeroOutfit('navy')" data-swatch="navy"
+                class="swatch-pill inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#1B315E] border border-black/20"></span>
+          <span>04 Savile Navy</span>
+        </button>
+        <button type="button" onclick="selectHeroOutfit('espresso')" data-swatch="espresso"
+                class="swatch-pill inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#3E221B] border border-black/20"></span>
+          <span>05 Roast Espresso</span>
+        </button>
+        <button type="button" onclick="selectHeroOutfit('emerald')" data-swatch="emerald"
+                class="swatch-pill inline-flex items-center gap-2 rounded-full border border-[#D2C5B2] bg-white px-3 py-1.5 text-[11px] font-geometric font-semibold tracking-[0.06em] uppercase text-[#1E100C]">
+          <span class="h-3 w-3 rounded-full bg-[#194435] border border-black/20"></span>
+          <span>06 Mughal Emerald</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         DESKTOP & TABLET STEPPED V-CASCADE STAGE (10 Cards + 6-Outfit Model)
+         ====================================================================== -->
+    <div class="relative mx-auto max-w-[1440px] h-[510px] sm:h-[600px] lg:h-[650px] mt-2 sm:mt-3 select-none">
+
+      <!-- Dynamic Soft Studio Aura Glow Behind Central Gentleman -->
+      <div id="hero-studio-aura"
+           class="pointer-events-none absolute left-1/2 bottom-[60px] -translate-x-1/2 w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] rounded-full opacity-35 blur-3xl transition-colors duration-700"
+           style="background: radial-gradient(circle, #C4A784 0%, transparent 70%);">
+      </div>
+
+      <!-- ---------------- LEFT WING: 5 STEPPED CARDS (DESCENDING TO CENTER) ---------------- -->
+
+      <!-- Card L1 (01 — Camel DB Blazer) -->
+      <button type="button" onclick="selectHeroOutfit('camel', 'card-l1')" id="card-l1" data-outfit-card="camel"
+              class="cascade-card is-active hidden md:flex flex-col justify-between absolute left-[1.0%] top-[6px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">01</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">WEARING ✓</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_blazer.jpg" alt="Camel Double-Breasted Blazer" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Camel Blazer</span>
+          <span class="h-2 w-2 rounded-full bg-[#C4A784] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card L2 (02 — Royal Sherwani) -->
+      <button type="button" onclick="selectHeroOutfit('sherwani', 'card-l2')" id="card-l2" data-outfit-card="sherwani"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute left-[3%] md:left-[9.8%] top-[62px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">02</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_sherwani.jpg" alt="Royal Ivory Sherwani" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Sherwanis</span>
+          <span class="h-2 w-2 rounded-full bg-[#E5D6B8] border border-[#A68660] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card L3 (03 — Black-Tie Tuxedo) -->
+      <button type="button" onclick="selectHeroOutfit('tuxedo', 'card-l3')" id="card-l3" data-outfit-card="tuxedo"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute left-[13.5%] md:left-[18.6%] top-[132px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">03</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_tuxedo.jpg" alt="Black-Tie Tuxedos" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Tuxedos</span>
+          <span class="h-2 w-2 rounded-full bg-[#1C1C21] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card L4 (04 — Savile Navy Suit) -->
+      <button type="button" onclick="selectHeroOutfit('navy', 'card-l4')" id="card-l4" data-outfit-card="navy"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute left-[24%] md:left-[27.4%] top-[214px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">04</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_navy_suit.jpg" alt="Savile Navy Suit" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Savile Navy</span>
+          <span class="h-2 w-2 rounded-full bg-[#1B315E] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card L5 (05 — Roast Espresso Suit — Inner Left, partially behind model's right sleeve) -->
+      <button type="button" onclick="selectHeroOutfit('espresso', 'card-l5')" id="card-l5" data-outfit-card="espresso"
+              class="cascade-card hidden md:flex flex-col justify-between absolute left-[35.8%] top-[298px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">05</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_espresso_suit.jpg" alt="Roast Espresso Suit" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Espresso DB</span>
+          <span class="h-2 w-2 rounded-full bg-[#3E221B] shrink-0"></span>
+        </div>
+      </button>
+
+
+      <!-- ====================================================================
+           CENTRAL FOREGROUND CUTOUT GENTLEMAN (6 STACKED PIXEL-ALIGNED LOOKS)
+           ==================================================================== -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 top-0 z-30 flex justify-center overflow-hidden">
+        <div class="relative w-[360px] sm:w-[440px] lg:w-[490px] h-full">
+          <!-- Look 1: Signature Camel Double-Breasted Blazer -->
+          <img id="model-layer-camel"
+               src="./assets/hero/hero_cutout_gentleman.png"
+               alt="Expozy Gentleman in Signature Camel Double-Breasted Suit"
+               class="hero-model-layer is-wearing h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Look 2: Royal Ivory & Gold Embroidered Sherwani -->
+          <img id="model-layer-sherwani"
+               src="./assets/hero/hero_cutout_sherwani.png"
+               alt="Expozy Gentleman in Royal Ivory & Gold Groom Sherwani"
+               class="hero-model-layer h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Look 3: Midnight Black-Tie Tuxedo Suit -->
+          <img id="model-layer-tuxedo"
+               src="./assets/hero/hero_cutout_tuxedo.png"
+               alt="Expozy Gentleman in Midnight Black-Tie Double-Breasted Suit"
+               class="hero-model-layer h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Look 4: Savile Row Midnight Navy Suit -->
+          <img id="model-layer-navy"
+               src="./assets/hero/hero_cutout_navy.png"
+               alt="Expozy Gentleman in Savile Row Midnight Navy Suit"
+               class="hero-model-layer h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Look 5: Roast Espresso Mahogany Suit -->
+          <img id="model-layer-espresso"
+               src="./assets/hero/hero_cutout_espresso.png"
+               alt="Expozy Gentleman in Roast Espresso Bespoke Suit"
+               class="hero-model-layer h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Look 6: Mughal Emerald Double-Breasted Suit -->
+          <img id="model-layer-emerald"
+               src="./assets/hero/hero_cutout_emerald.png"
+               alt="Expozy Gentleman in Mughal Emerald Bespoke Suit"
+               class="hero-model-layer h-[450px] sm:h-[545px] lg:h-[605px] w-auto max-w-none object-contain object-bottom" />
+
+          <!-- Shimmer Sweep Overlay on Outfit Change -->
+          <div id="hero-tailor-shimmer"
+               class="pointer-events-none absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0">
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ---------------- RIGHT WING: 5 STEPPED CARDS (ASCENDING TO FAR RIGHT) ---------------- -->
+
+      <!-- Card R1 (06 — Mughal Emerald Suit — Inner Right, partially behind model's left hip) -->
+      <button type="button" onclick="selectHeroOutfit('emerald', 'card-r1')" id="card-r1" data-outfit-card="emerald"
+              class="cascade-card hidden md:flex flex-col justify-between absolute right-[35.8%] top-[320px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">06</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_emerald_suit.jpg" alt="Mughal Emerald Suit" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Emerald Suit</span>
+          <span class="h-2 w-2 rounded-full bg-[#194435] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card R2 (07 — Velvet Bandhgala -> Espresso Couture Look) -->
+      <button type="button" onclick="selectHeroOutfit('espresso', 'card-r2')" id="card-r2" data-outfit-card="espresso"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute right-[24%] md:right-[27.4%] top-[238px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">07</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_bandhgala.jpg" alt="Royal Bandhgalas" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Bandhgalas</span>
+          <span class="h-2 w-2 rounded-full bg-[#3E221B] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card R3 (08 — Groom Couture -> Royal Sherwani Look) -->
+      <button type="button" onclick="selectHeroOutfit('sherwani', 'card-r3')" id="card-r3" data-outfit-card="sherwani"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute right-[13.5%] md:right-[18.6%] top-[156px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">08</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_sherwani.jpg" alt="Groom Wear Sherwani" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Groom Wear</span>
+          <span class="h-2 w-2 rounded-full bg-[#E5D6B8] border border-[#A68660] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card R4 (09 — Gurkha Pants -> Camel & Ivory Trousers Look) -->
+      <button type="button" onclick="selectHeroOutfit('camel', 'card-r4')" id="card-r4" data-outfit-card="camel"
+              class="cascade-card hidden sm:flex flex-col justify-between absolute right-[3%] md:right-[9.8%] top-[82px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">09</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">WEARING ✓</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_trousers.jpg" alt="Gurkha Trousers" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Gurkha Pants</span>
+          <span class="h-2 w-2 rounded-full bg-[#C4A784] shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Card R5 (10 — Shirts & Ties -> Savile Navy & Oxblood Tie Look) -->
+      <button type="button" onclick="selectHeroOutfit('navy', 'card-r5')" id="card-r5" data-outfit-card="navy"
+              class="cascade-card hidden md:flex flex-col justify-between absolute right-[1.0%] top-[18px] w-[130px] lg:w-[158px] h-[168px] lg:h-[200px] p-2.5 lg:p-3 z-20 rounded-sm">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono-label text-[9px] text-[#8A7968]">10</span>
+          <span class="card-try-badge rounded px-1.5 py-0.5 font-geometric text-[8px] font-bold tracking-[0.12em] uppercase bg-[#1E100C] text-white">TRY ON ✦</span>
+        </div>
+        <div class="card-img-wrap flex-1 flex items-center justify-center w-full overflow-hidden my-1">
+          <img src="./assets/hero/card_item_accessories.jpg" alt="Bespoke Shirts and Silk Ties" class="h-[96px] lg:h-[122px] w-auto object-contain" />
+        </div>
+        <div class="w-full border-t border-[#F2EFE9] pt-1.5 flex items-center justify-between">
+          <span class="font-mono-label text-[10px] lg:text-[11px] font-medium text-[#1E100C] truncate">Shirts &amp; Ties</span>
+          <span class="h-2 w-2 rounded-full bg-[#4D191D] shrink-0"></span>
+        </div>
+      </button>
+
+
+      <!-- ====================================================================
+           FLOATING LIVE BESPOKE SPEC DOCK (BOTTOM CENTER OVER MODEL BASE)
+           ==================================================================== -->
+      <div class="
+
+        absolute inset-x-0 bottom-3 sm:bottom-4 z-40 flex justify-center px-4">
+        <div class="flex items-center gap-2 sm:gap-4 rounded-xl border border-[#D2C5B2]/90 bg-white/95 backdrop-blur-md px-3 sm:px-5 py-2.5 shadow-[0_16px_40px_rgba(30,16,12,0.16)] max-w-full">
+          <!-- Prev Outfit Button -->
+          <button type="button" onclick="cycleHeroOutfit(-1)" aria-label="Previous Look"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-[#1E100C] hover:bg-[#1E100C] hover:text-white transition">
+            ←
+          </button>
+
+          <!-- Active Outfit Spec Info -->
+          <div class="min-w-[185px] sm:min-w-[290px] text-left">
+            <div class="flex items-center gap-2">
+              <span id="dock-swatch-dot" class="h-2.5 w-2.5 rounded-full bg-[#C4A784] border border-black/20 shrink-0"></span>
+              <span id="dock-look-counter" class="font-mono-label text-[9px] uppercase tracking-[0.18em] text-[#B8652A] font-semibold">
+                LOOK 01 / 06 • NOW WEARING
+              </span>
+            </div>
+            <div id="dock-look-title" class="font-didone text-sm sm:text-base font-bold text-[#1E100C] truncate">
+              The Beige Edit — Camel Double-Breasted Suit
+            </div>
+            <div id="dock-look-fabric" class="font-mono-label text-[10px] text-[#69564A] truncate">
+              Super 130s Camel Merino Wool • Oxblood Silk Tie
+            </div>
+          </div>
+
+          <!-- Next Outfit Button -->
+          <button type="button" onclick="cycleHeroOutfit(1)" aria-label="Next Look"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-[#1E100C] hover:bg-[#1E100C] hover:text-white transition">
+            →
+          </button>
+
+          <!-- Direct Commission CTA -->
+          <a href="#contact" id="dock-commission-btn" onclick="commissionActiveLook()"
+             class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#1E100C] hover:bg-[#B8652A] px-3.5 py-2 font-geometric text-[10px] font-bold tracking-[0.14em] uppercase text-[#F6F2EB] transition shrink-0">
+            <span>Commission Look</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Touch-Scrollable Wardrobe Strip (Visible on <640px screens) -->
+    <div class="sm:hidden px-4 pb-5 flex items-center gap-2.5 overflow-x-auto">
+      <button type="button" onclick="selectHeroOutfit('camel')" data-outfit-card="camel"
+              class="cascade-card is-active shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_blazer.jpg" alt="Camel Blazer" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Camel Blazer</span>
+      </button>
+      <button type="button" onclick="selectHeroOutfit('sherwani')" data-outfit-card="sherwani"
+              class="cascade-card shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_sherwani.jpg" alt="Sherwani" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Sherwanis</span>
+      </button>
+      <button type="button" onclick="selectHeroOutfit('tuxedo')" data-outfit-card="tuxedo"
+              class="cascade-card shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_tuxedo.jpg" alt="Tuxedo" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Tuxedos</span>
+      </button>
+      <button type="button" onclick="selectHeroOutfit('navy')" data-outfit-card="navy"
+              class="cascade-card shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_navy_suit.jpg" alt="Savile Navy" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Savile Navy</span>
+      </button>
+      <button type="button" onclick="selectHeroOutfit('espresso')" data-outfit-card="espresso"
+              class="cascade-card shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_espresso_suit.jpg" alt="Espresso Suit" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Espresso DB</span>
+      </button>
+      <button type="button" onclick="selectHeroOutfit('emerald')" data-outfit-card="emerald"
+              class="cascade-card shrink-0 w-[112px] p-2 rounded flex flex-col items-center">
+        <img src="./assets/hero/card_item_emerald_suit.jpg" alt="Emerald Suit" class="h-16 w-auto object-contain mb-1" />
+        <span class="font-mono-label text-[10px] text-[#1E100C]">Emerald DB</span>
+      </button>
+    </div>
+
+    <!-- Sub-Hero Editorial Bar (Original Website Tagline & Metrics) -->
+    <div class="relative z-40 bg-[#1E100C] text-[#EDE6DA] px-6 py-5 border-t border-[#C4A784]/30">
+      <div class="mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-5">
+        <div class="text-center lg:text-left">
+          <span class="font-geometric text-[10px] tracking-[0.35em] uppercase text-[#C4A784] block mb-0.5">
+            THE ART OF DISTINCTION • SHIVAJI NAGAR, BENGALURU
+          </span>
+          <p class="font-editorial text-lg sm:text-2xl text-[#F6F2EB]">
+            “Crafting distinction through fabrics — where heritage meets <em class="text-[#C4A784]">haute couture</em>, tailored to perfection.”
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-8 sm:gap-12">
+          <div class="text-center">
+            <div class="font-didone text-2xl text-[#C4A784]">20+</div>
+            <div class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#D2C5B2]">Years Legacy</div>
+          </div>
+          <div class="text-center">
+            <div class="font-didone text-2xl text-[#C4A784]">40+</div>
+            <div class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#D2C5B2]">Master Tailors</div>
+          </div>
+          <div class="text-center">
+            <div class="font-didone text-2xl text-[#C4A784]">10,000+</div>
+            <div class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#D2C5B2]">Bespoke Creations</div>
+          </div>
+          <div class="text-center">
+            <div class="font-didone text-2xl text-[#C4A784]">04</div>
+            <div class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#D2C5B2]">Maisons</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========================================================================
+       SECTION 01 — EXPOZY TAILORED CULTURE: A LEGACY OF BESPOKE CRAFTSMANSHIP
+       (Exact Content from https://expozy.in/expozy-tailored-culture/)
+       ======================================================================== -->
+  <section id="legacy" class="py-20 px-6 bg-[#F6F2EB] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#A68660] mb-3">
+          ⸻ &nbsp; ◇ &nbsp; ⸻
+        </p>
+        <p class="font-geometric text-xs tracking-[0.32em] uppercase text-[#4D191D] font-semibold mb-2">
+          EXPOZY TAILORED CULTURE
+        </p>
+        <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C] tracking-tight mb-4">
+          A LEGACY OF BESPOKE CRAFTSMANSHIP
+        </h2>
+        <p class="text-base text-[#69564A] leading-relaxed">
+          Established in 2002 in the heart of Shivaji Nagar, Bengaluru, Expozy Tailored Culture combines over two decades of master tailoring heritage with contemporary editorial silhouettes.
+        </p>
+      </div>
+
+      <!-- The 3 Pillars from /expozy-tailored-culture/ -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="relative bg-[#EDE6DA] border border-[#D2C5B2] p-8 sm:p-10 flex flex-col justify-between group hover:border-[#1E100C] transition">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-didone text-4xl text-[#A68660]">01</span>
+              <span class="h-[1px] flex-1 mx-4 bg-[#D2C5B2]"></span>
+              <span class="font-geometric text-[10px] tracking-[0.25em] uppercase text-[#4D191D] font-semibold">Precision</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E100C] mb-4">
+              Crafted for the Perfect Fit
+            </h3>
+            <p class="text-sm text-[#69564A] leading-relaxed">
+              Every garment is tailored exclusively for you using precise measurements, expert craftsmanship, and timeless silhouettes. Whether in-studio or via virtual video consultation worldwide, we engineer posture-perfect balance.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-[#D2C5B2] font-geometric text-[10px] tracking-[0.25em] uppercase text-[#1E100C]">
+            Bespoke Pattern Drafting • Basted Trials
+          </div>
+        </div>
+
+        <div class="relative bg-[#1E100C] text-[#F6F2EB] border border-[#1E100C] p-8 sm:p-10 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-didone text-4xl text-[#C4A784]">02</span>
+              <span class="h-[1px] flex-1 mx-4 bg-[#C4A784]/30"></span>
+              <span class="font-geometric text-[10px] tracking-[0.25em] uppercase text-[#C4A784] font-semibold">Textiles</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#F6F2EB] mb-4">
+              Luxury Fabrics, Curated Worldwide
+            </h3>
+            <p class="text-sm text-[#D2C5B2] leading-relaxed">
+              Choose from premium wool, linen, cotton, velvet, all-wool, terry wool, TR, suede velvet, Japanese fabrics (for premium kurtas), and luxury suiting collections curated for every season and occasion.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-[#C4A784]/25 font-geometric text-[10px] tracking-[0.25em] uppercase text-[#C4A784]">
+            In-House Mill Curation • Patron's Own Cloth Welcome
+          </div>
+        </div>
+
+        <div class="relative bg-[#EDE6DA] border border-[#D2C5B2] p-8 sm:p-10 flex flex-col justify-between group hover:border-[#1E100C] transition">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-didone text-4xl text-[#A68660]">03</span>
+              <span class="h-[1px] flex-1 mx-4 bg-[#D2C5B2]"></span>
+              <span class="font-geometric text-[10px] tracking-[0.25em] uppercase text-[#4D191D] font-semibold">Versatility</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E100C] mb-4">
+              From Business to Wedding Elegance
+            </h3>
+            <p class="text-sm text-[#69564A] leading-relaxed">
+              Custom suits, tuxedos, bandhgalas, sherwanis, groom wear, formalwear, and ethnic garments—designed to complement your personality and occasion, from boardroom authority to royal wedding receptions.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-[#D2C5B2] font-geometric text-[10px] tracking-[0.25em] uppercase text-[#1E100C]">
+            Groom Couture • Corporate Wardrobe
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 02 — FEATURED CAMPAIGN LOOKBOOK: "THE BEIGE EDIT" DIAGONAL COLLAGE
+       (Preserving the Iconic Diagonal Split-Grid Sartorial Campaign)
+       ======================================================================== -->
+  <section id="lookbook" class="bg-[#EDE6DA] border-b-4 border-[#1E100C] py-16 px-4 sm:px-8">
+    <div class="mx-auto max-w-7xl mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="font-geometric text-xs tracking-[0.32em] uppercase text-[#4D191D] font-semibold block mb-1">
+          SEASONAL SARTORIAL CAMPAIGN
+        </span>
+        <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C]">
+          THE BEIGE EDIT — <em class="font-editorial font-normal text-[#A68660]">Double-Breasted Mastery</em>
+        </h2>
+      </div>
+      <a href="#contact" class="font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C] border-b-2 border-[#1E100C] pb-1 hover:text-[#B8652A] hover:border-[#B8652A] transition">
+        Commission This Silhouette →
+      </a>
+    </div>
+
+    <div class="relative mx-auto max-w-[1360px] h-[680px] sm:h-[860px] lg:h-[960px] select-none overflow-hidden bg-[#E7DFD3] shadow-2xl border border-[#D2C5B2]">
+      <!-- 1. Left Portrait -->
+      <div class="clip-left-portrait absolute inset-0 z-10 wainscoting-bg overflow-hidden">
+        <img src="./assets/hero/hero_camel_suit_full.jpg" alt="The Beige Edit Full Suit" class="absolute inset-0 h-full w-[78%] sm:w-[68%] object-cover object-top sm:left-[4%]" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#E8E0D4]/90 via-[#E8E0D4]/25 to-transparent w-[55%]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#6E5641]/85 via-[#8C735B]/35 to-transparent"></div>
+      </div>
+
+      <!-- 2. Top-Right Lapel & Tie -->
+      <div class="clip-top-right-lapel absolute inset-0 z-10 bg-[#231410] overflow-hidden">
+        <img src="./assets/hero/hero_macro_lapel_tie.jpg" alt="Lapel & Burgundy Tie" class="absolute right-0 top-0 h-[62%] w-[68%] object-cover object-center" />
+      </div>
+
+      <!-- 2B. Top Espresso Brand Wedge -->
+      <div class="clip-top-espresso-wedge absolute inset-0 z-20 bg-[#1E100C] flex justify-center pt-5 sm:pt-7">
+        <div class="text-center ml-[-4%]">
+          <div class="font-geometric font-extrabold text-lg sm:text-2xl tracking-[-0.03em] text-[#F6F2EB] leading-none">
+            EXPOZY<span class="font-light text-[#C4A784]">TC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Middle-Right Pocket Square & Horn Button -->
+      <div class="clip-mid-right-pocket absolute inset-0 z-10 bg-[#C4A784] overflow-hidden">
+        <img src="./assets/hero/hero_macro_pocket_button.jpg" alt="Pocket Square & Button" class="absolute right-0 top-[36%] h-[46%] w-[56%] object-cover object-center" />
+      </div>
+
+      <!-- 4. Bottom-Right Cuff & Timepiece -->
+      <div class="clip-bottom-right-watch absolute inset-0 z-10 bg-[#2C1914] overflow-hidden">
+        <img src="./assets/hero/hero_macro_cuff_watch.jpg" alt="Cuff & Timepiece" class="absolute right-0 bottom-0 h-[42%] w-[44%] object-cover object-center" />
+      </div>
+
+      <!-- 5. Bottom-Center Espresso Pyramid -->
+      <div class="clip-bottom-espresso-pyramid absolute inset-0 z-20 bg-[#1E100C] flex flex-col items-center justify-end pb-3 sm:pb-5">
+        <div class="text-center mb-4 sm:mb-7 px-4">
+          <p class="font-geometric text-[10px] sm:text-xs lg:text-sm tracking-[0.28em] uppercase text-[#E8DFD3] leading-relaxed font-medium">
+            SHARP CUTS.<br />RICH TONES.<br />TRUE ELEGANCE.
+          </p>
+          <div class="mx-auto mt-3 h-[1px] w-16 sm:w-24 bg-[#C4A784]/70"></div>
+        </div>
+        <div class="font-didone text-5xl sm:text-7xl lg:text-[96px] tracking-[0.12em] uppercase text-[#3A221C] leading-[0.82]">
+          REFINED
+        </div>
+      </div>
+
+      <!-- 6. Diagonal Cut Lines -->
+      <svg class="pointer-events-none absolute inset-0 z-30 h-full w-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <line x1="260" y1="0" x2="1000" y2="580" stroke="#EDE6DA" stroke-width="7" />
+        <line x1="770" y1="400" x2="90" y2="1000" stroke="#EDE6DA" stroke-width="7" />
+        <line x1="460" y1="670" x2="960" y2="1000" stroke="#EDE6DA" stroke-width="7" />
+        <line x1="630" y1="780" x2="1000" y2="600" stroke="#EDE6DA" stroke-width="7" />
+      </svg>
+
+      <!-- 7. Left Editorial Typography -->
+      <div class="absolute inset-0 z-30 pointer-events-none flex flex-col justify-between p-5 sm:p-10 lg:p-14 w-[65%] sm:w-[52%]">
+        <div>
+          <p class="font-geometric text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#271510] font-medium leading-relaxed">
+            CONFIDENCE IS SILENT.<br />ELEGANCE SPEAKS.
+          </p>
+        </div>
+        <div class="my-auto pt-20 sm:pt-28">
+          <h3 class="font-didone text-5xl sm:text-7xl lg:text-[78px] font-bold tracking-[0.02em] uppercase text-[#1E100C] leading-[0.88]">
+            THE<br />BEIGE<br />EDIT
+          </h3>
+          <p class="font-geometric text-xs sm:text-sm tracking-[0.24em] uppercase text-[#271510] font-semibold mt-4">
+            DOUBLE-BREASTED<br />TAILORING
+          </p>
+          <p class="font-geometric text-[9px] sm:text-[11px] tracking-[0.2em] uppercase text-[#271510]/90 mt-3 leading-relaxed">
+            TIMELESS STYLE.<br />MODERN MAN.<br />DEFINED BY DETAIL.
+          </p>
+        </div>
+        <div>
+          <p class="font-geometric text-[9px] sm:text-[11px] tracking-[0.22em] uppercase text-[#F6F2EB] drop-shadow leading-relaxed">
+            BEIGE ISN'T<br />JUST A COLOR—<br />IT'S A STATEMENT.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 03 — OUR MAISONS (THE 4 BRANCHES IN SHIVAJI NAGAR, BENGALURU)
+       ======================================================================== -->
+  <section id="maisons" class="py-20 px-6 bg-[#EDE6DA] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+        <div>
+          <p class="font-geometric text-xs tracking-[0.32em] uppercase text-[#4D191D] font-semibold mb-2">
+            OUR MAISONS • SHIVAJI NAGAR, BENGALURU
+          </p>
+          <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C]">
+            FOUR SPECIALIZED <em class="font-editorial font-normal text-[#A68660]">ATELIERS</em>
+          </h2>
+        </div>
+        <p class="text-sm text-[#69564A] max-w-md">
+          Each Expozy branch in Bharati Nagar / Shivaji Nagar is dedicated to a specialized facet of bespoke tailoring, fabrics, and couture.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Branch 01 -->
+        <div class="bg-[#1E100C] text-[#F6F2EB] p-7 flex flex-col justify-between border-t-4 border-[#C4A784] shadow-xl">
+          <div>
+            <div class="flex items-center justify-between text-xs font-geometric tracking-[0.25em] text-[#C4A784] mb-4">
+              <span>MAISON 01</span>
+              <span class="bg-[#C4A784]/20 px-2 py-0.5 text-[10px]">FLAGSHIP</span>
+            </div>
+            <h3 class="font-didone text-2xl text-[#F6F2EB] mb-1">Expozy Tailored Culture</h3>
+            <p class="font-editorial italic text-base text-[#C4A784] mb-4">Premium Bespoke Tailoring</p>
+            <p class="text-xs text-[#D2C5B2] leading-relaxed mb-6">
+              Our flagship luxury menswear studio specializing in custom two &amp; three-piece suits, wedding reception tuxedos, embroidered sherwanis, bandhgalas, and personal styling.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#C4A784]/25 space-y-2 text-xs">
+            <div class="text-[#D2C5B2]">📍 109, Narayan Pillai St, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+            <a href="tel:+919449906840" class="inline-block font-geometric font-semibold tracking-wider text-[#C4A784] hover:underline">
+              📞 +91 94499 06840 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch 02 -->
+        <div class="bg-[#F6F2EB] text-[#1E100C] p-7 flex flex-col justify-between border border-[#D2C5B2] border-t-4 border-t-[#4D191D] hover:shadow-lg transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-geometric tracking-[0.25em] text-[#4D191D] mb-4">
+              <span>MAISON 02</span>
+              <span class="bg-[#4D191D]/10 px-2 py-0.5 text-[10px]">EST. 2002</span>
+            </div>
+            <h3 class="font-didone text-2xl text-[#1E100C] mb-1">Expozy Creations</h3>
+            <p class="font-editorial italic text-base text-[#A68660] mb-4">Custom Stitching for Everyone</p>
+            <p class="text-xs text-[#69564A] leading-relaxed mb-6">
+              Our founding heritage tailoring house serving Bengaluru since 2002. Delivering impeccable custom business suits, graduation suits, ethnic wear, and daily formals across every budget.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#D2C5B2] space-y-2 text-xs">
+            <div class="text-[#69564A]">📍 Mackan Rd, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+            <a href="tel:+919845136840" class="inline-block font-geometric font-semibold tracking-wider text-[#1E100C] hover:text-[#4D191D]">
+              📞 +91 98451 36840 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch 03 -->
+        <div class="bg-[#F6F2EB] text-[#1E100C] p-7 flex flex-col justify-between border border-[#D2C5B2] border-t-4 border-t-[#A68660] hover:shadow-lg transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-geometric tracking-[0.25em] text-[#A68660] mb-4">
+              <span>MAISON 03</span>
+              <span class="bg-[#A68660]/15 px-2 py-0.5 text-[10px] text-[#1E100C]">TEXTILES</span>
+            </div>
+            <h3 class="font-didone text-2xl text-[#1E100C] mb-1">Expozy House of Fabric</h3>
+            <p class="font-editorial italic text-base text-[#A68660] mb-4">Sherwani &amp; Kurta Fabrics</p>
+            <p class="text-xs text-[#69564A] leading-relaxed mb-6">
+              Dedicated exclusively to curated wedding and ethnic textiles—embroidered sherwani brocades, Japanese kurta materials, Italian wool, linen, velvet, and luxury suiting fabrics.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#D2C5B2] space-y-2 text-xs">
+            <div class="text-[#69564A]">📍 Narayan Pillai St, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+            <a href="tel:+919066407294" class="inline-block font-geometric font-semibold tracking-wider text-[#1E100C] hover:text-[#4D191D]">
+              📞 +91 90664 07294 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch 04 -->
+        <div class="bg-[#F6F2EB] text-[#1E100C] p-7 flex flex-col justify-between border border-[#D2C5B2] border-t-4 border-t-[#271510] hover:shadow-lg transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-geometric tracking-[0.25em] text-[#69564A] mb-4">
+              <span>MAISON 04</span>
+              <span class="bg-[#271510]/10 px-2 py-0.5 text-[10px] text-[#1E100C]">WOMEN'S COUTURE</span>
+            </div>
+            <h3 class="font-didone text-2xl text-[#1E100C] mb-1">Expozy Designer Boutique</h3>
+            <p class="font-editorial italic text-base text-[#A68660] mb-4">Couture for Women</p>
+            <p class="text-xs text-[#69564A] leading-relaxed mb-6">
+              Curated ethnic and festive collections for women—designer kurtis, authentic Pakistani suits, festive co-ord sets, and stitched, semi-stitched, and unstitched ensembles.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#D2C5B2] space-y-2 text-xs">
+            <div class="text-[#69564A]">📍 Shop No. 9, Balaji Complex, 214, Narayan Pillai St, Shivaji Nagar 560001</div>
+            <a href="tel:+917619614840" class="inline-block font-geometric font-semibold tracking-wider text-[#1E100C] hover:text-[#4D191D]">
+              📞 +91 76196 14840 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 04 — EXCEPTIONAL QUALITY SERVICES (ALL 4 CATEGORIES & 12 LINES)
+       ======================================================================== -->
+  <section id="services" class="py-20 px-6 bg-[#F6F2EB] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#4D191D] font-semibold mb-2">
+          EXCEPTIONAL QUALITY
+        </p>
+        <h2 class="font-didone text-4xl sm:text-6xl text-[#1E100C] mb-3">
+          SERVICES
+        </h2>
+        <div class="text-[#A68660] text-xs tracking-[0.4em] mb-4">⸻ &nbsp; ◇ &nbsp; ⸻</div>
+        <p class="text-base text-[#69564A]">
+          From timeless suits to refined ethnic wear, explore our complete range of bespoke tailoring services.
+        </p>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-8 flex flex-wrap justify-center gap-2">
+          <button onclick="filterServices('all')" id="srv-btn-all" class="px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#1E100C] text-[#F6F2EB] transition">
+            All 12 Services
+          </button>
+          <button onclick="filterServices('suiting')" id="srv-btn-suiting" class="px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#EDE6DA] text-[#1E100C] border border-[#D2C5B2] hover:border-[#1E100C] transition">
+            01 — Suiting
+          </button>
+          <button onclick="filterServices('ethnic')" id="srv-btn-ethnic" class="px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#EDE6DA] text-[#1E100C] border border-[#D2C5B2] hover:border-[#1E100C] transition">
+            02 — Ethnic Wear
+          </button>
+          <button onclick="filterServices('separates')" id="srv-btn-separates" class="px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#EDE6DA] text-[#1E100C] border border-[#D2C5B2] hover:border-[#1E100C] transition">
+            03 — Shirts &amp; Separates
+          </button>
+          <button onclick="filterServices('alterations')" id="srv-btn-alterations" class="px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#EDE6DA] text-[#1E100C] border border-[#D2C5B2] hover:border-[#1E100C] transition">
+            04 — Alterations &amp; Accessories
+          </button>
+        </div>
+      </div>
+
+      <!-- CATEGORY 01: SUITING -->
+      <div data-service-cat="suiting" class="service-group mb-14">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="font-geometric text-xs font-bold tracking-[0.3em] uppercase text-[#1E100C]">01 — SUITING</span>
+          <span class="h-[1px] flex-1 bg-[#D2C5B2]"></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/1-1-768x768.webp" alt="Two-Piece Suits" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">TWO-PIECE SUITS</span>
+                <span class="text-xs text-[#69564A]">Single &amp; Double-Breasted</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/2-1-768x768.webp" alt="Three-Piece Suits" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">THREE-PIECE SUITS</span>
+                <span class="text-xs text-[#69564A]">Jacket, Waistcoat &amp; Trouser</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/3-1-768x768.webp" alt="Tuxedos" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">TUXEDOS</span>
+                <span class="text-xs text-[#69564A]">Black-Tie &amp; Reception Couture</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/4-1-768x768.webp" alt="Custom Blazers" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">CUSTOM BLAZERS</span>
+                <span class="text-xs text-[#69564A]">Wool, Velvet, Check &amp; Linen</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORY 02: ETHNIC WEAR -->
+      <div data-service-cat="ethnic" class="service-group mb-14">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="font-geometric text-xs font-bold tracking-[0.3em] uppercase text-[#1E100C]">02 — ETHNIC WEAR</span>
+          <span class="h-[1px] flex-1 bg-[#D2C5B2]"></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/5-1-768x768.webp" alt="Sherwanis" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">SHERWANIS</span>
+                <span class="text-xs text-[#69564A]">Royal Groom &amp; Zardozi Couture</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/6-1-768x768.webp" alt="Bandhgalas" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">BANDHGALAS</span>
+                <span class="text-xs text-[#69564A]">Jodhpuri &amp; Indo-Western</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/7-1-768x768.webp" alt="Kurtas" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">KURTAS</span>
+                <span class="text-xs text-[#69564A]">Japanese Fabrics &amp; Festive Sets</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+            <div class="aspect-square overflow-hidden bg-[#271510]">
+              <img src="https://expozy.in/wp-content/uploads/2026/09/8-1-768x768.webp" alt="Nehru Jackets" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex items-center justify-between bg-[#EDE6DA]">
+              <div>
+                <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">NEHRU JACKETS</span>
+                <span class="text-xs text-[#69564A]">Tailored Bandis &amp; Waistcoats</span>
+              </div>
+              <span class="text-[#1E100C] group-hover:translate-x-1 transition">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORY 03 & 04 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div data-service-cat="separates" class="service-group">
+          <div class="flex items-center gap-4 mb-6">
+            <span class="font-geometric text-xs font-bold tracking-[0.3em] uppercase text-[#1E100C]">03 — SHIRTS AND SEPARATES</span>
+            <span class="h-[1px] flex-1 bg-[#D2C5B2]"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+              <div class="aspect-square overflow-hidden bg-[#271510]">
+                <img src="https://expozy.in/wp-content/uploads/2026/09/9-1-768x768.webp" alt="Bespoke Shirts" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">BESPOKE SHIRTS</span>
+                  <span class="text-xs text-[#69564A]">Custom Collars, Cuffs &amp; Monograms</span>
+                </div>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+              <div class="aspect-square overflow-hidden bg-[#271510]">
+                <img src="https://expozy.in/wp-content/uploads/2026/09/10-1-768x768.webp" alt="Custom Trousers" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">CUSTOM TROUSERS</span>
+                  <span class="text-xs text-[#69564A]">Gurkha Pants &amp; Pleated Dress</span>
+                </div>
+                <span>→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div data-service-cat="alterations" class="service-group">
+          <div class="flex items-center gap-4 mb-6">
+            <span class="font-geometric text-xs font-bold tracking-[0.3em] uppercase text-[#1E100C]">04 — ALTERATIONS &amp; ACCESSORIES</span>
+            <span class="h-[1px] flex-1 bg-[#D2C5B2]"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+              <div class="aspect-square overflow-hidden bg-[#271510]">
+                <img src="https://expozy.in/wp-content/uploads/2026/09/11-1-768x768.webp" alt="Alterations and Fittings" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">ALTERATIONS &amp; FITTINGS</span>
+                  <span class="text-xs text-[#69564A]">Precision Restyling &amp; Trials</span>
+                </div>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a href="#contact" class="group bg-[#EDE6DA] border border-[#D2C5B2] overflow-hidden flex flex-col justify-between hover:border-[#1E100C] transition">
+              <div class="aspect-square overflow-hidden bg-[#271510]">
+                <img src="https://expozy.in/wp-content/uploads/2026/09/12-1-768x768.webp" alt="Accessories" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <span class="block font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">ACCESSORIES</span>
+                  <span class="text-xs text-[#69564A]">Ties, Pocket Squares &amp; Cufflinks</span>
+                </div>
+                <span>→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bespoke Beyond Boundaries Callout -->
+      <div class="mt-16 bg-[#1E100C] text-[#F6F2EB] p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 border-l-4 border-[#C4A784]">
+        <div class="max-w-2xl">
+          <span class="font-geometric text-xs tracking-[0.32em] uppercase text-[#C4A784] block mb-2">
+            BESPOKE BEYOND BOUNDARIES
+          </span>
+          <h3 class="font-didone text-2xl sm:text-4xl text-[#F6F2EB] mb-3">
+            HAVE SOMETHING ELSE IN MIND?
+          </h3>
+          <p class="text-sm text-[#D2C5B2] leading-relaxed">
+            Our services go beyond what’s listed above. If you have a specific tailoring requirement, reference silhouette, or custom request in mind, get in touch with us and our team will be happy to discuss what we can do for you.
+          </p>
+        </div>
+        <a href="#contact" class="shrink-0 bg-[#C4A784] text-[#1E100C] px-7 py-4 font-geometric text-xs font-bold tracking-[0.22em] uppercase hover:bg-[#EDE6DA] transition">
+          Discuss Custom Request →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 05 — CRAFTSMANSHIP GALLERY & WHY CHOOSE US
+       ======================================================================== -->
+  <section id="gallery" class="py-20 px-6 bg-[#EDE6DA] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#4D191D] font-semibold mb-2">
+          CRAFTSMANSHIP
+        </p>
+        <h2 class="font-didone text-4xl sm:text-5xl text-[#1E100C] mb-3">
+          ATELIER GALLERY
+        </h2>
+        <div class="text-[#A68660] text-xs tracking-[0.4em]">⸻ &nbsp; ◇ &nbsp; ⸻</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+        <div class="group relative overflow-hidden bg-[#1E100C] border border-[#D2C5B2] aspect-[3/4]">
+          <img src="https://expozy.in/wp-content/uploads/2026/05/formal-6.webp" alt="Mens Wedding Tuxedo Made by Expozy Tailored Culture" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E100C] via-[#1E100C]/70 to-transparent p-4 text-[#F6F2EB]">
+            <span class="font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784]">Wedding Couture</span>
+            <h4 class="font-editorial text-lg">Bespoke Reception Tuxedo</h4>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden bg-[#1E100C] border border-[#D2C5B2] aspect-[3/4]">
+          <img src="https://expozy.in/wp-content/uploads/2026/06/WhatsApp-Image-2026-05-17-at-9.56.47-PM.jpg" alt="Dark Blue Suit Made by Expozy Tailored Culture in Bangalore" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E100C] via-[#1E100C]/70 to-transparent p-4 text-[#F6F2EB]">
+            <span class="font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784]">Bespoke Suiting</span>
+            <h4 class="font-editorial text-lg">Midnight Blue Double-Breasted</h4>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden bg-[#1E100C] border border-[#D2C5B2] aspect-[3/4]">
+          <img src="https://expozy.in/wp-content/uploads/2026/05/formal-4.webp" alt="Expozy Custom Formal Suit" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E100C] via-[#1E100C]/70 to-transparent p-4 text-[#F6F2EB]">
+            <span class="font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784]">Executive Formals</span>
+            <h4 class="font-editorial text-lg">Three-Piece Sartorial Suit</h4>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden bg-[#1E100C] border border-[#D2C5B2] aspect-[3/4]">
+          <img src="https://expozy.in/wp-content/uploads/2026/05/formal-7.webp" alt="Expozy Tailored Culture Custom Ensemble" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E100C] via-[#1E100C]/70 to-transparent p-4 text-[#F6F2EB]">
+            <span class="font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784]">Signature Cut</span>
+            <h4 class="font-editorial text-lg">Structured Peak-Lapel Ensemble</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY CHOOSE US -->
+      <div class="bg-[#1E100C] text-[#F6F2EB] p-8 sm:p-14 border border-[#C4A784]/30">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-geometric text-xs tracking-[0.35em] uppercase text-[#C4A784] block mb-2">
+            THE EXPOZY PROMISE
+          </span>
+          <h3 class="font-didone text-3xl sm:text-4xl text-[#F6F2EB]">
+            WHY CHOOSE US
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="border border-[#C4A784]/25 bg-[#271510] p-7">
+            <div class="font-didone text-2xl text-[#C4A784] mb-3">I. PREMIUM FABRICS</div>
+            <p class="text-sm text-[#D2C5B2] leading-relaxed">
+              We source only the finest fabrics, chosen for their comfort, durability, and refined finish. From timeless classics to modern textures, every material is carefully selected to ensure each garment feels as premium as it looks.
+            </p>
+          </div>
+
+          <div class="border border-[#C4A784]/25 bg-[#271510] p-7">
+            <div class="font-didone text-2xl text-[#C4A784] mb-3">II. EXPERIENCED CRAFTSMEN</div>
+            <p class="text-sm text-[#D2C5B2] leading-relaxed">
+              With over 20 years of tailoring excellence, our skilled craftsmen bring precision, artistry, and attention to every stitch. Combining traditional techniques with modern tailoring standards, we create garments that are tailored to perfection and built to last.
+            </p>
+          </div>
+
+          <div class="border border-[#C4A784]/25 bg-[#271510] p-7">
+            <div class="font-didone text-2xl text-[#C4A784] mb-3">III. TIMELY DELIVERY</div>
+            <p class="text-sm text-[#D2C5B2] leading-relaxed">
+              At Expozy, we believe premium tailoring should come with a seamless experience from start to finish. Our team is committed to delivering every garment on time, with the same level of precision and care that goes into crafting it – ensuring reliability you can always count on.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 06 — THE 7-STEP BESPOKE JOURNEY
+       ======================================================================== -->
+  <section class="py-20 px-6 bg-[#F6F2EB] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#4D191D] font-semibold mb-2">
+          FROM FIRST SKETCH TO FINAL PRESS
+        </p>
+        <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C] mb-3">
+          THE 7-STEP BESPOKE PROCESS
+        </h2>
+        <div class="text-[#A68660] text-xs tracking-[0.4em]">⸻ &nbsp; ◇ &nbsp; ⸻</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 01</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Consultation</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              Our bespoke journey begins with a personalized consultation where we understand your lifestyle, preferences, occasion, and style goals. This collaborative discussion helps us create a garment that reflects your individuality.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">01</div>
+        </div>
+
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 02</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Fabric Selection</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              Choose from an exclusive collection of premium fabrics, luxurious linings, and refined finishing options. We guide you through textures, weights, and colors to ensure comfort, elegance, and durability.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">02</div>
+        </div>
+
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 03</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Design &amp; Customization</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              Every detail is tailored to your vision, from lapel styles and button selections to pocket designs, stitching, and monogramming. We personalize each element to create a truly distinctive garment.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">03</div>
+        </div>
+
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 04</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Measurements</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              Our highly experienced tailoring specialists take precise measurements with exceptional attention to detail, carefully assessing your body shape and posture. This expert process creates the foundation for outstanding fit, comfort, and elegance.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">04</div>
+        </div>
+
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 05</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Trial Fittings</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              A trial garment is prepared to assess fit, balance, and overall appearance. This stage enables detailed refinements and adjustments, ensuring the final piece aligns perfectly with your expectations.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">05</div>
+        </div>
+
+        <div class="bg-[#EDE6DA] border border-[#D2C5B2] p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#4D191D]">STEP 06</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E100C] mt-1 mb-3">Craftsmanship &amp; Production</h3>
+            <p class="text-xs text-[#69564A] leading-relaxed">
+              Our skilled tailors meticulously craft your garment with exceptional precision and attention to detail. Every element is carefully refined and perfected to ensure an impeccable fit, lasting comfort, and a sophisticated finish.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#D2C5B2] font-didone text-right text-xl text-[#A68660]">06</div>
+        </div>
+
+        <div class="md:col-span-2 bg-[#1E100C] text-[#F6F2EB] p-7 flex flex-col justify-between border-l-4 border-[#C4A784]">
+          <div>
+            <span class="font-geometric text-xs font-bold tracking-[0.25em] uppercase text-[#C4A784]">STEP 07 • COMPLETION</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#F6F2EB] mt-1 mb-3">Final Fittings &amp; Worldwide Delivery</h3>
+            <p class="text-xs sm:text-sm text-[#D2C5B2] leading-relaxed">
+              The final fitting confirms that every detail meets your expectations and standards. Once perfected, your bespoke garment is prepared for delivery—whether handed over in our Shivaji Nagar atelier or shipped internationally to our global patrons.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#C4A784]/25 flex items-center justify-between text-xs text-[#C4A784]">
+            <span class="font-geometric tracking-widest uppercase">Express 24-Hour Service Available on Select Suits</span>
+            <span class="font-didone text-xl">07</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 07 — HAPPY CLIENTS: TESTIMONIALS
+       ======================================================================== -->
+  <section id="testimonials" class="py-20 px-6 bg-[#1E100C] text-[#F6F2EB] border-b border-[#C4A784]/30">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#C4A784] mb-2">
+          HAPPY CLIENTS • TESTIMONIALS
+        </p>
+        <h2 class="font-didone text-3xl sm:text-5xl text-[#F6F2EB] mb-3">
+          Over 10,000 Bespoke Creations Delivered Worldwide
+        </h2>
+        <div class="text-[#C4A784] text-xs tracking-[0.4em]">⸻ &nbsp; ◇ &nbsp; ⸻</div>
+      </div>
+
+      <!-- Featured Story -->
+      <div class="bg-[#271510] border border-[#C4A784]/40 p-8 sm:p-12 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#C4A784] text-[#1E100C] font-geometric text-[10px] font-bold tracking-[0.25em] uppercase px-3 py-1">
+            Featured Global Patron Story • Virtual Bespoke Fitting
+          </span>
+          <span class="text-[#C4A784] tracking-widest text-sm">★★★★★</span>
+        </div>
+        <blockquote class="font-editorial text-lg sm:text-xl text-[#F6F2EB] leading-relaxed space-y-4">
+          <p>
+            “Since 2017, Expozy has been more than just a tailor for our family, they’ve been a part of our biggest moments. Every wedding, celebration, or festive occasion, I’ve walked in with an idea and walked out with perfection. Their suits and sherwanis have a way of making you feel like the best-dressed version of yourself, every single time.
+          </p>
+          <p>
+            Now, I’m not an easy person to fit. I’m built in a way that most off-the-rack options don’t quite work. But somehow, <strong class="text-[#C4A784]">Feroz Bhai and his team</strong> always manage to make me look sharp, effortlessly balancing style and comfort.
+          </p>
+          <p>
+            But this last experience? It took things to another level. I needed a suit urgently, but there was one problem, I’m no longer in India. I wasn’t sure how we’d pull it off. But Feroz Bhai didn’t blink. We jumped on a quick video call, and he calmly walked my wife through how to take the measurements. Three weeks later, the suit arrived from India, and the moment I tried it on, I was speechless. It fit like a dream, as if I had been right there at the shop. If you’re looking for a tailor who makes you look good and feel even better, <strong class="text-[#C4A784]">Expozy Tailored Culture is in a league of its own.</strong>”
+          </p>
+        </blockquote>
+      </div>
+
+      <!-- 4 Additional Verbatim Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#271510] border border-[#C4A784]/25 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-didone text-xl text-[#F6F2EB]">Alok S</h4>
+                <span class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#C4A784]">Wedding Reception Embroidered Suit</span>
+              </div>
+              <span class="text-[#C4A784] text-sm">★★★★★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#D2C5B2] leading-relaxed">
+              “I chose Expozy Tailored Culture for my wedding reception suit after seeing many positive reviews, and they absolutely lived up to the hype. From the moment I walked in, they made us feel welcome and guided me patiently through fabric selection and design choices for my embroidered suit. The final result was exactly how I had imagined—perfect fit for the shirt, pant, and blazer, with excellent craftsmanship and attention to detail. I truly appreciated the effort of the tailoring masters and <strong class="text-[#F6F2EB]">Faisal’s styling advice</strong> on accessories as well. I was so impressed that I got my father and my two friends to stitch their suits here as well—and all of them turned out great.”
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#271510] border border-[#C4A784]/25 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-didone text-xl text-[#F6F2EB]">Nazim Asif</h4>
+                <span class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#C4A784]">5-Year Patron • 3-Piece Suits &amp; Festive Kurtas</span>
+              </div>
+              <span class="text-[#C4A784] text-sm">★★★★★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#D2C5B2] leading-relaxed">
+              “I’ve been visiting this place for the last 5 years and it has become my go-to place for anything I wear on special occasions and on the daily. They have a great collection of fabrics, almost everything and anything you are interested in. Must say that they are excellent at making formal shirts and trousers with attention to detail and customization to the last thread. Every festival, I get my kurta and pyjama stitched here, along with waistcoats — and they always fit perfectly. Just recently got a 3-piece suit made here and it was sharp, well fitted and makes you feel like a million bucks. <strong class="text-[#F6F2EB]">Feroz uncle, the owner</strong>, is extremely warm and friendly.”
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#271510] border border-[#C4A784]/25 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-didone text-xl text-[#F6F2EB]">Mohammed Khan</h4>
+                <span class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#C4A784]">Single-Day Express Bespoke Suit</span>
+              </div>
+              <span class="text-[#C4A784] text-sm">★★★★★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#D2C5B2] leading-relaxed">
+              “I had the pleasure of getting a suit made here and I couldn't be more impressed with the entire experience. They are true experts in their craft, paying attention to every detail and ensuring that the suit fit perfectly. What really stood out, however, was the exceptional customer service. The owner, <strong class="text-[#F6F2EB]">Mr. Feroz Khan</strong>, went above and beyond to ensure my suit was stitched and delivered within a single day. His courtesy and dedication to customer satisfaction were evident throughout the entire process. It's rare to find such a combination of skill, speed, and personalized service.”
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#271510] border border-[#C4A784]/25 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-didone text-xl text-[#F6F2EB]">Anup Mathew</h4>
+                <span class="font-geometric text-[10px] tracking-[0.2em] uppercase text-[#C4A784]">Business Suits &amp; Shirts Patron Since 2022</span>
+              </div>
+              <span class="text-[#C4A784] text-sm">★★★★★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#D2C5B2] leading-relaxed">
+              “I have been getting my business suits and shirts tailored by Expozy since 2022, and I must say their services have consistently exceeded my expectations. From the quality of the tailoring to their commitment to meeting deadlines, even under tight schedules, they have proven to be exceptional. <strong class="text-[#F6F2EB]">Jamal Bhai and Parvez Master</strong> are true assets to the organization. Their extensive experience in customized suits truly shines through in every piece they craft. Whether it's a business suit or a wedding ensemble, they offer a one-stop shop for all your tailoring needs.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 08 — FREQUENTLY ASKED QUESTIONS (ALL 8 ORIGINAL FAQs)
+       ======================================================================== -->
+  <section id="faqs" class="py-20 px-6 bg-[#EDE6DA] border-b border-[#D2C5B2]">
+    <div class="mx-auto max-w-4xl">
+      <div class="text-center mb-12">
+        <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#4D191D] font-semibold mb-2">
+          PATRON GUIDE &amp; ANSWERS
+        </p>
+        <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C]">
+          FREQUENTLY ASKED QUESTIONS
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]" open>
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>1. Why should I trust Expozy with my wedding outfit?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Your wedding is a once-in-a-lifetime event, and your outfit plays a major role in how you look and feel on that day. At Expozy, every garment is crafted with premium fabrics, expert tailoring, and meticulous attention to detail to ensure you look your absolute best. Our focus is not just on making clothes, but on creating confidence.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>2. How long does it take to make a custom suit or sherwani?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Delivery timelines depend on the garment design and level of customization. Most custom suits can be completed within a few days, and in select cases, we can even offer same-day delivery. Heavily embroidered sherwanis and intricate wedding outfits typically require additional time due to the detailed craftsmanship involved. We recommend contacting us early to discuss your timeline, especially for wedding wear or urgent requirements.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>3. Do I need an appointment for measurements and consultations?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Walk-ins are always welcome; however, if you’d like dedicated time with one of our tailoring and styling experts, we recommend booking an appointment in advance. This allows us to provide a more personalized consultation for fabric selection, design discussions, and measurements.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>4. What fabrics are available for custom suits and wedding wear?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            We offer a wide range of premium fabrics including wool, linen, cotton, velvet, all wool, terry wool, TR, suede velvet, Japanese fabrics (for premium kurtas) and luxury suiting materials. Our team helps you choose the ideal fabric based on the occasion, season, and budget.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>5. Can you create custom wedding outfits for grooms?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Yes. We specialize in custom wedding outfits including sherwanis, tuxedos, three-piece suits, bandhgalas, Indo-western outfits and bandis, tailored to your style and wedding theme.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>6. What makes a custom-tailored suit better than a ready-made one?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            A custom-tailored suit is designed specifically for your body, preferences, and style. The end result is a garment that offers superior fit, comfort, personalization, and greater confidence compared to ready-made garments.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>7. Do you offer alterations after the garment is completed?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Yes. Minor alterations are typically included to ensure your garment fits perfectly. We recommend trying on the outfit as soon as it is ready so any adjustments can be completed before your event.
+          </p>
+        </details>
+
+        <details class="group bg-[#F6F2EB] border border-[#D2C5B2] p-5 open:border-[#1E100C]">
+          <summary class="flex cursor-pointer items-center justify-between font-editorial text-xl font-semibold text-[#1E100C]">
+            <span>8. How much does a custom suit or sherwani cost?</span>
+            <span class="font-geometric text-sm text-[#A68660] group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[#69564A] leading-relaxed">
+            Pricing varies based on fabric choice, design complexity, embroidery, and customization requirements. We offer options across multiple price ranges while maintaining premium craftsmanship and quality.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 09 — BOOK AN APPOINTMENT & CONTACT US
+       ======================================================================== -->
+  <section id="contact" class="py-20 px-6 bg-[#F6F2EB]">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="font-geometric text-xs tracking-[0.35em] uppercase text-[#4D191D] font-semibold mb-2">
+              PRIVATE CONSULTATIONS &amp; WALK-INS
+            </p>
+            <h2 class="font-didone text-3xl sm:text-5xl text-[#1E100C] mb-3">
+              Book an Appointment Now!
+            </h2>
+            <p class="text-sm text-[#69564A] leading-relaxed">
+              Visit any of our four Shivaji Nagar Maisons or schedule a 1-on-1 bespoke styling and measurement session (in-person or live video call for overseas clients).
+            </p>
+          </div>
+
+          <div class="space-y-4 border-t border-[#D2C5B2] pt-6 text-sm">
+            <div class="p-4 bg-[#EDE6DA] border-l-4 border-[#1E100C]">
+              <div class="font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">Expozy Tailored Culture (Flagship)</div>
+              <div class="text-xs text-[#69564A] mt-1">109, Narayan Pillai St, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+              <a href="tel:+919449906840" class="inline-block mt-1.5 font-geometric text-xs font-semibold text-[#4D191D]">+91 94499 06840</a>
+            </div>
+
+            <div class="p-4 bg-[#EDE6DA] border-l-4 border-[#A68660]">
+              <div class="font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">Expozy Creations (Est. 2002)</div>
+              <div class="text-xs text-[#69564A] mt-1">Mackan Rd, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+              <a href="tel:+919845136840" class="inline-block mt-1.5 font-geometric text-xs font-semibold text-[#4D191D]">+91 98451 36840</a>
+            </div>
+
+            <div class="p-4 bg-[#EDE6DA] border-l-4 border-[#A68660]">
+              <div class="font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">Expozy House of Fabric</div>
+              <div class="text-xs text-[#69564A] mt-1">Narayan Pillai St, Bharati Nagar, Shivaji Nagar, Bengaluru 560001</div>
+              <a href="tel:+919066407294" class="inline-block mt-1.5 font-geometric text-xs font-semibold text-[#4D191D]">+91 90664 07294</a>
+            </div>
+
+            <div class="p-4 bg-[#EDE6DA] border-l-4 border-[#A68660]">
+              <div class="font-geometric text-xs font-bold tracking-[0.2em] uppercase text-[#1E100C]">Expozy Designer Boutique</div>
+              <div class="text-xs text-[#69564A] mt-1">Shop No. 9, Balaji Complex, 214, Narayan Pillai St, Shivaji Nagar 560001</div>
+              <a href="tel:+917619614840" class="inline-block mt-1.5 font-geometric text-xs font-semibold text-[#4D191D]">+91 76196 14840</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#1E100C] text-[#F6F2EB] p-8 sm:p-12 border border-[#C4A784]/40 shadow-2xl">
+          <div class="mb-6">
+            <span class="font-geometric text-[10px] tracking-[0.32em] uppercase text-[#C4A784]">BESPOKE CONCIERGE</span>
+            <h3 class="font-didone text-2xl sm:text-3xl text-[#F6F2EB] mt-1">Request Your Private Fitting</h3>
+          </div>
+
+          <form onsubmit="submitAppointment(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784] mb-2">Full Name *</label>
+                <input id="form-name" type="text" required placeholder="Your Name" class="w-full bg-[#271510] border border-[#C4A784]/35 px-4 py-3 text-sm text-[#F6F2EB] placeholder-[#8A7668] focus:border-[#C4A784] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784] mb-2">Phone / WhatsApp *</label>
+                <input id="form-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full bg-[#271510] border border-[#C4A784]/35 px-4 py-3 text-sm text-[#F6F2EB] placeholder-[#8A7668] focus:border-[#C4A784] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784] mb-2">Email Address *</label>
+                <input id="form-email" type="email" required placeholder="you@example.com" class="w-full bg-[#271510] border border-[#C4A784]/35 px-4 py-3 text-sm text-[#F6F2EB] placeholder-[#8A7668] focus:border-[#C4A784] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784] mb-2">Select Service / Garment</label>
+                <select id="form-service" class="w-full bg-[#271510] border border-[#C4A784]/35 px-4 py-3 text-sm text-[#F6F2EB] focus:border-[#C4A784] focus:outline-none">
+                  <option value="Two-Piece / Three-Piece Bespoke Suit">Two-Piece / Three-Piece Bespoke Suit</option>
+                  <option value="Double-Breasted Blazers">Double-Breasted Blazers</option>
+                  <option value="Black-Tie Tuxedos">Black-Tie Tuxedos</option>
+                  <option value="Royal Groom Sherwanis">Royal Groom Sherwanis</option>
+                  <option value="Royal Bandhgalas">Royal Bandhgalas</option>
+                  <option value="Bespoke Shirts & Ties">Bespoke Shirts &amp; Ties</option>
+                  <option value="Custom Gurkha Trousers">Custom Gurkha Trousers</option>
+                  <option value="Overseas Video-Call Measurement Session">Overseas Video-Call Measurement Session</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-geometric text-[10px] tracking-[0.22em] uppercase text-[#C4A784] mb-2">Occasion, Timeline &amp; Styling Notes</label>
+              <textarea id="form-notes" rows="3" placeholder="Tell us about your event date, preferred fabric, or whether you need express delivery..." class="w-full bg-[#271510] border border-[#C4A784]/35 px-4 py-3 text-sm text-[#F6F2EB] placeholder-[#8A7668] focus:border-[#C4A784] focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="submit" class="bg-[#C4A784] text-[#1E100C] px-8 py-4 font-geometric text-xs font-bold tracking-[0.24em] uppercase hover:bg-[#EDE6DA] transition">
+                Confirm Appointment Request
+              </button>
+              <a href="https://wa.me/919449906840" target="_blank" class="border border-[#C4A784]/50 px-6 py-4 font-geometric text-xs font-semibold tracking-[0.2em] uppercase text-[#C4A784] hover:bg-[#C4A784]/15 transition">
+                WhatsApp Atelier Directly
+              </a>
+            </div>
+            <p id="form-feedback" class="hidden text-xs font-geometric tracking-wider uppercase text-[#C4A784] pt-2"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#180C09] text-[#D2C5B2] border-t border-[#C4A784]/30 py-14 px-6">
+    <div class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <div class="font-didone text-2xl tracking-[0.22em] text-[#F6F2EB]">EXPOZY TAILORED CULTURE</div>
+        <p class="font-editorial italic text-base text-[#C4A784] mt-1">
+          The Art of Distinction • Est. 2002 • Shivaji Nagar, Bengaluru
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 font-geometric text-xs tracking-[0.2em] uppercase">
+        <a href="https://www.instagram.com/expozy.tailored.culture" target="_blank" class="hover:text-[#C4A784] transition">Instagram</a>
+        <a href="https://wa.me/919449906840" target="_blank" class="hover:text-[#C4A784] transition">WhatsApp</a>
+        <a href="./brand-kit.html" class="text-[#C4A784] hover:underline">View Brand Kit &amp; Guidelines →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WARDROBE_ORDER = ['camel', 'sherwani', 'tuxedo', 'navy', 'espresso', 'emerald'];
+
+    const WARDROBE_LOOKS = {
+      camel: {
+        index: '01',
+        title: 'The Beige Edit — Camel Double-Breasted Suit',
+        fabric: 'Super 130s Camel Merino Wool • Oxblood Silk Tie',
+        swatchBg: '#C4A784',
+        auraColor: '#C4A784',
+        serviceMatch: 'Double-Breasted Blazers'
+      },
+      sherwani: {
+        index: '02',
+        title: 'Nawab Heritage — Ivory & Zardozi Groom Sherwani',
+        fabric: 'Hand-Embroidered Champagne Gold Silk • Brass Buttons',
+        swatchBg: '#EFE6D5',
+        auraColor: '#D8C29D',
+        serviceMatch: 'Royal Groom Sherwanis'
+      },
+      tuxedo: {
+        index: '03',
+        title: 'Black-Tie Gala — Midnight Peak-Lapel Tuxedo',
+        fabric: ' Barathea Midnight Wool • Silk Satin Peak Lapels',
+        swatchBg: '#1C1C21',
+        auraColor: '#3B3B48',
+        serviceMatch: 'Black-Tie Tuxedos'
+      },
+      navy: {
+        index: '04',
+        title: 'Savile Row Authority — Midnight Navy DB Suit',
+        fabric: 'English Worsted Super 140s Navy • Grenadine Tie',
+        swatchBg: '#1B315E',
+        auraColor: '#294B8A',
+        serviceMatch: 'Two-Piece / Three-Piece Bespoke Suit'
+      },
+      espresso: {
+        index: '05',
+        title: 'Atelier Mahogany — Roast Espresso Bespoke Suit',
+        fabric: 'Italian Espresso Cavalry Twill • Ivory Pleated Trousers',
+        swatchBg: '#3E221B',
+        auraColor: '#6B3B2E',
+        serviceMatch: 'Royal Bandhgalas'
+      },
+      emerald: {
+        index: '06',
+        title: 'Mughal Sovereign — Deep Emerald Bespoke Suit',
+        fabric: 'British Racing & Mughal Emerald Merino • Bespoke Cut',
+        swatchBg: '#194435',
+        auraColor: '#24664F',
+        serviceMatch: 'Two-Piece / Three-Piece Bespoke Suit'
+      }
+    };
+
+    let currentHeroOutfit = 'camel';
+
+    function selectHeroOutfit(outfitKey, clickedCardId) {
+      if (!WARDROBE_LOOKS[outfitKey]) return;
+      currentHeroOutfit = outfitKey;
+      const look = WARDROBE_LOOKS[outfitKey];
+
+      // 1. Crossfade central cutout gentleman layers
+      WARDROBE_ORDER.forEach(key => {
+        const imgLayer = document.getElementById('model-layer-' + key);
+        if (imgLayer) {
+          if (key === outfitKey) {
+            imgLayer.classList.add('is-wearing');
+          } else {
+            imgLayer.classList.remove('is-wearing');
+          }
+        }
+      });
+
+      // 2. Trigger subtle tailor shimmer sweep across the model
+      const shimmer = document.getElementById('hero-tailor-shimmer');
+      if (shimmer) {
+        shimmer.classList.remove('shimmer-active');
+        void shimmer.offsetWidth;
+        shimmer.classList.add('shimmer-active');
+      }
+
+      // 3. Shift radial studio aura behind the gentleman
+      const aura = document.getElementById('hero-studio-aura');
+      if (aura) {
+        aura.style.background = `radial-gradient(circle, ${look.auraColor} 0%, transparent 70%)`;
+      }
+
+      // 4. Update V-Cascade cards active state & badge text
+      const allCards = document.querySelectorAll('[data-outfit-card]');
+      allCards.forEach(card => {
+        const cardOutfit = card.getAttribute('data-outfit-card');
+        const badge = card.querySelector('.card-try-badge');
+        const isMatch = clickedCardId
+          ? (card.id === clickedCardId || (!card.id && cardOutfit === outfitKey))
+          : (cardOutfit === outfitKey);
+
+        if (isMatch) {
+          card.classList.add('is-active');
+          if (badge) badge.textContent = 'WEARING ✓';
+        } else {
+          card.classList.remove('is-active');
+          if (badge) badge.textContent = 'TRY ON ✦';
+        }
+      });
+
+      // 5. Update Top Swatch Pills
+      const allSwatches = document.querySelectorAll('[data-swatch]');
+      allSwatches.forEach(btn => {
+        if (btn.getAttribute('data-swatch') === outfitKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      // 6. Update Floating Bespoke Spec Dock
+      const dot = document.getElementById('dock-swatch-dot');
+      const counter = document.getElementById('dock-look-counter');
+      const title = document.getElementById('dock-look-title');
+      const fabric = document.getElementById('dock-look-fabric');
+
+      if (dot) dot.style.backgroundColor = look.swatchBg;
+      if (counter) counter.textContent = `LOOK ${look.index} / 06 • NOW WEARING`;
+      if (title) title.textContent = look.title;
+      if (fabric) fabric.textContent = look.fabric;
+
+      // 7. Pre-select corresponding service in the consultation form
+      highlightService(look.serviceMatch);
+    }
+
+    function cycleHeroOutfit(step) {
+      const idx = WARDROBE_ORDER.indexOf(currentHeroOutfit);
+      const nextIdx = (idx + step + WARDROBE_ORDER.length) % WARDROBE_ORDER.length;
+      selectHeroOutfit(WARDROBE_ORDER[nextIdx]);
+    }
+
+    function commissionActiveLook() {
+      const look = WARDROBE_LOOKS[currentHeroOutfit];
+      if (!look) return;
+      highlightService(look.serviceMatch);
+      const notes = document.getElementById('form-notes');
+      if (notes && !notes.value) {
+        notes.value = `Interested in commissioning Look ${look.index}: ${look.title} (${look.fabric}).`;
+      }
+    }
+
+    // Keyboard Left / Right arrow support for trying on outfits when in hero view
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (window.scrollY < 700) {
+        if (e.key === 'ArrowRight') cycleHeroOutfit(1);
+        if (e.key === 'ArrowLeft') cycleHeroOutfit(-1);
+      }
+    });
+
+    function highlightService(serviceName) {
+      const sel = document.getElementById('form-service');
+      if (sel) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value.includes(serviceName.split(' ')[0])) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    function filterServices(cat) {
+      const groups = document.querySelectorAll('.service-group');
+      groups.forEach(g => {
+        if (cat === 'all' || g.getAttribute('data-service-cat') === cat) {
+          g.style.display = 'block';
+        } else {
+          g.style.display = 'none';
+        }
+      });
+
+      ['all', 'suiting', 'ethnic', 'separates', 'alterations'].forEach(c => {
+        const btn = document.getElementById('srv-btn-' + c);
+        if (c === cat) {
+          btn.className = 'px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#1E100C] text-[#F6F2EB] transition';
+        } else {
+          btn.className = 'px-4 py-2 font-geometric text-xs font-semibold tracking-[0.2em] uppercase bg-[#EDE6DA] text-[#1E100C] border border-[#D2C5B2] hover:border-[#1E100C] transition';
+        }
+      });
+    }
+
+    function submitAppointment(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value;
+      const service = document.getElementById('form-service').value;
+      const feedback = document.getElementById('form-feedback');
+      feedback.textContent = `Thank you, ${name}. Your consultation request for "${service}" has been registered. Our Shivaji Nagar atelier (+91 94499 06840) will contact you shortly.`;
+      feedback.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

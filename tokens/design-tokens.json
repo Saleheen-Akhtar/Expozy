@@ -1,0 +1,140 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "brand": {
+    "name": "EXPOZY",
+    "legalTradeName": "EXPOZY CREATIONS",
+    "gstin": "29AKZPP5692C1ZA",
+    "established": 2002,
+    "origin": "Shivaji Nagar, Bengaluru, India",
+    "tagline": "The Art of Distinction",
+    "descriptor": "Est. 2002 – Bespoke Tailoring House",
+    "dividerMotif": "⸻ ◇ ⸻"
+  },
+  "color": {
+    "surface": {
+      "obsidian": {
+        "$value": "#000000",
+        "$type": "color",
+        "cmyk": "75, 68, 67, 90",
+        "pantone": "Pantone Black 6 C",
+        "usage": "Hero backdrops, deep framing, woven satin label base"
+      },
+      "nocturneEspresso": {
+        "$value": "#0F0B0C",
+        "$type": "color",
+        "cmyk": "70, 72, 65, 85",
+        "pantone": "Pantone 419 C",
+        "usage": "Primary digital page background and matte cotton hangtag stock"
+      },
+      "velvetCharcoal": {
+        "$value": "#141011",
+        "$type": "color",
+        "cmyk": "68, 70, 62, 80",
+        "pantone": "Pantone 426 C",
+        "usage": "Cards, elevated containers, appointment card stock"
+      },
+      "alabasterSilk": {
+        "$value": "#F8F6F6",
+        "$type": "color",
+        "cmyk": "2, 3, 2, 0",
+        "pantone": "Pantone 663 C",
+        "usage": "Primary light text on dark backgrounds; light mode stationery background"
+      },
+      "rawLinen": {
+        "$value": "#EFECE6",
+        "$type": "color",
+        "cmyk": "5, 6, 10, 0",
+        "pantone": "Pantone 7527 C",
+        "usage": "Bespoke measurement docket card stock and archival tissue paper"
+      }
+    },
+    "metallicGold": {
+      "imperialChampagne": {
+        "$value": "#E5C08B",
+        "$type": "color",
+        "cmyk": "11, 24, 48, 2",
+        "pantone": "Pantone 871 C (Metallic) / 467 C",
+        "usage": "Primary brand gold — wordmark, primary CTAs, headings, woven Lurex thread"
+      },
+      "burnishedBrass": {
+        "$value": "#BB9862",
+        "$type": "color",
+        "cmyk": "25, 38, 65, 10",
+        "pantone": "Pantone 872 C (Metallic) / 4505 C",
+        "usage": "Secondary accent — italic word emphasis ('Distinction'), filigree rules, eyebrows"
+      },
+      "antiqueAmber": {
+        "$value": "#E3A856",
+        "$type": "color",
+        "cmyk": "11, 35, 72, 1",
+        "pantone": "Pantone 7555 C",
+        "usage": "Interactive link hover and warm highlight state"
+      },
+      "silkChampagne": {
+        "$value": "#F2DBB2",
+        "$type": "color",
+        "cmyk": "5, 13, 31, 0",
+        "pantone": "Pantone 7506 C",
+        "usage": "Primary button hover state and specular foil highlight"
+      }
+    },
+    "maisons": {
+      "tailoredCulture": {
+        "name": "Expozy Tailored Culture",
+        "accent": "#E5C08B",
+        "surface": "#0F0B0C",
+        "descriptor": "Haute Sartorial & Groom Couture"
+      },
+      "creations": {
+        "name": "Expozy Creations",
+        "accent": "#C89D66",
+        "surface": "#141011",
+        "descriptor": "Heritage Custom Stitching Since 2002"
+      },
+      "houseOfFabric": {
+        "name": "Expozy House of Fabric",
+        "accent": "#D4A359",
+        "surface": "#0F1715",
+        "descriptor": "Sherwani Brocades, Kurta & Luxury Suiting Textiles"
+      },
+      "designerBoutique": {
+        "name": "Expozy Designer Boutique",
+        "accent": "#DFB59B",
+        "surface": "#1C1014",
+        "descriptor": "Couture & Festive Ethnic Wear for Women"
+      }
+    }
+  },
+  "typography": {
+    "wordmark": {
+      "fontFamily": "Italiana",
+      "fallback": "Cormorant Garamond, Didot, Georgia, serif",
+      "weight": 400,
+      "letterSpacing": "0.28em",
+      "transform": "uppercase"
+    },
+    "editorialHeading": {
+      "fontFamily": "Cormorant Garamond",
+      "weights": [400, 500, 600, 700],
+      "styles": ["normal", "italic"],
+      "usage": "H1-H3 editorial headlines, pull quotes, italic gold emphasis"
+    },
+    "geometricSans": {
+      "fontFamily": "Montserrat",
+      "weights": [400, 500, 600, 700],
+      "letterSpacing": "0.18em - 0.35em",
+      "usage": "Navigation, eyebrows, buttons, branch labels, garment category headers"
+    },
+    "bodyCopy": {
+      "fontFamily": "DM Sans",
+      "weights": [400, 500, 600],
+      "lineHeight": 1.65,
+      "usage": "Long-form storytelling, service descriptions, FAQs, consultation forms"
+    },
+    "bespokeMono": {
+      "fontFamily": "IBM Plex Mono",
+      "weights": [400, 500],
+      "usage": "Measurement figures, client docket numbers, fabric serial codes"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+.ex-hero {
+  background: var(--ex-celadon);
+  color: var(--ex-ink);
+  overflow: clip;
+  scroll-margin-top: var(--ex-header-height);
+}
+
+.ex-hero-board {
+  position: relative;
+  isolation: isolate;
+  height: clamp(580px, calc(100svh - var(--ex-header-height)), 1000px);
+  max-width: 1760px;
+  margin-inline: auto;
+}
+
+.ex-hero-collage {
+  position: absolute;
+  inset: 0;
+}
+
+.ex-hero :is(.ex-hero-heading, .ex-hero-signature, .ex-hero-lookbook) {
+  font-family: var(--ex-script), "Segoe Script", cursive;
+  font-weight: 400;
+  -webkit-text-stroke: .4px currentColor;
+}
+
+.ex-hero-heading {
+  position: absolute;
+  z-index: 4;
+  top: 3.6%;
+  left: 1.6%;
+  font-size: clamp(4.1rem, 6.35vw, 7.25rem);
+  line-height: .86;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ex-hero-monogram {
+  position: absolute;
+  top: 13.5%;
+  left: 46.9%;
+  width: clamp(75px, 8.6vw, 150px);
+  color: var(--ex-bottle);
+  opacity: .72;
+  pointer-events: none;
+}
+
+.ex-hero-portrait {
+  --photo-delay: 0ms;
+  --entry-x: -26px;
+  --entry-y: 36px;
+  --entry-angle: -2.5deg;
+  --travel-x: 0px;
+  --travel-y: 0px;
+  --travel-angle: 0deg;
+  position: absolute;
+  z-index: 1;
+  display: block;
+  transform: translate3d(calc(var(--travel-x) * var(--ex-turn, 0)), calc(var(--travel-y) * var(--ex-turn, 0)), 0)
+    rotate(calc(var(--travel-angle) * var(--ex-turn, 0)));
+}
+
+.ex-hero-portrait--lead {
+  top: 11.9%;
+  left: 2.8%;
+  width: 25%;
+  height: 69%;
+}
+
+.ex-hero-portrait--occasion {
+  --photo-delay: 115ms;
+  --entry-x: 8px;
+  --entry-y: 48px;
+  --entry-angle: 3deg;
+  --travel-x: 12px;
+  --travel-y: -52px;
+  --travel-angle: -1.8deg;
+  top: 20.25%;
+  left: 32.45%;
+  width: 17.8%;
+  height: 48.45%;
+}
+
+.ex-hero-portrait--suiting {
+  --photo-delay: 200ms;
+  --entry-x: 28px;
+  --entry-y: -25px;
+  --entry-angle: 1.7deg;
+  --travel-x: 23px;
+  --travel-y: 67px;
+  --travel-angle: 1.6deg;
+  top: 5.7%;
+  left: 72.72%;
+  width: 21.85%;
+  height: 59.6%;
+}
+
+.ex-hero-portrait--wedding {
+  --photo-delay: 310ms;
+  --entry-x: -14px;
+  --entry-y: 32px;
+  --entry-angle: -3.5deg;
+  --travel-x: -22px;
+  --travel-y: -38px;
+  --travel-angle: -1.2deg;
+  z-index: 2;
+  top: 31.8%;
+  left: 64.95%;
+  width: 14.2%;
+  height: 38.8%;
+}
+
+.ex-hero-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ex-paper-dark);
+}
+
+.ex-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+  filter: saturate(.84);
+  transition: transform 560ms var(--ex-ease);
+}
+
+.ex-hero-portrait--lead img { object-position: 52% 44%; }
+.ex-hero-portrait--occasion img { scale: 1.15; transform-origin: 50% 60%; }
+.ex-hero-portrait--wedding img { object-position: 50% 24%; }
+.ex-hero-portrait:focus-visible img { transform: scale(1.045); }
+
+@media (hover: hover) {
+  .ex-hero-portrait:hover img { transform: scale(1.045); }
+}
+
+.ex-hero-caption {
+  position: absolute;
+  font-size: clamp(1.1rem, 1.68vw, 1.58rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ex-hero-portrait--occasion .ex-hero-caption {
+  top: calc(100% + 6px);
+  right: -4%;
+}
+
+.ex-hero-portrait--suiting .ex-hero-caption {
+  top: calc(100% + clamp(30px, 4vw, 58px));
+  left: 17%;
+  padding-bottom: .24em;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(1.25rem, 2.35vw, 2.25rem);
+}
+
+.ex-hero-portrait--wedding .ex-hero-caption {
+  top: -3px;
+  right: calc(100% + 4px);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.ex-hero-signature {
+  position: absolute;
+  z-index: 3;
+  top: 69.1%;
+  left: 20.2%;
+  font-size: clamp(4.2rem, 7.65vw, 8.15rem);
+  line-height: .7;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ex-hero-signature span {
+  display: block;
+  margin-left: .66em;
+}
+
+.ex-hero-lookbook {
+  position: absolute;
+  z-index: 3;
+  top: 18.8%;
+  right: 1.1%;
+  padding: 4px 3px;
+  font-size: clamp(2.75rem, 4.25vw, 4.75rem);
+  line-height: .78;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.ex-hero-lookbook:hover, .ex-hero-portrait:hover .ex-hero-caption {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.ex-hero-summary {
+  position: absolute;
+  z-index: 4;
+  left: 54.55%;
+  right: 2.45%;
+  bottom: 2.6%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(169px, 32%);
+  align-items: end;
+  gap: clamp(12px, 1.8vw, 26px);
+}
+
+.ex-hero-summary > div { padding-bottom: clamp(10px, 1.2vw, 18px); }
+.ex-hero-summary p {
+  font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+  line-height: 1.25;
+  max-width: 38ch;
+}
+
+.ex-hero-collection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(1.1rem, 1.65vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.26;
+}
+
+.ex-hero-collection-link svg { transition: transform 200ms var(--ex-ease); }
+.ex-hero-collection-link:hover svg { transform: translateY(3px); }
+
+.ex-hero .ex-hero-cta {
+  --button-bg: transparent;
+  --button-text: var(--ex-cherry);
+  --button-hover: var(--ex-cherry);
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  justify-content: center;
+  gap: .56em;
+  padding-inline: .7em;
+  border: 1.5px solid var(--ex-cherry);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ex-hero .ex-hero-cta:hover { color: var(--ex-light); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ex-hero-frame { animation: ex-lay-print 1120ms var(--photo-delay) cubic-bezier(.18,.77,.21,1) backwards; }
+  .ex-hero-frame img { animation: ex-settle-crop 1340ms var(--photo-delay) var(--ex-ease) backwards; }
+  .ex-hero-caption { animation: ex-caption-in 500ms calc(var(--photo-delay) + 250ms) ease-out backwards; }
+}
+
+@keyframes ex-lay-print {
+  from {
+    opacity: .28;
+    clip-path: inset(0 0 25% 0);
+    transform: perspective(1000px) translate3d(var(--entry-x), var(--entry-y), -55px) rotateX(5deg) rotate(var(--entry-angle));
+  }
+  to { opacity: 1; clip-path: inset(0); transform: none; }
+}
+@keyframes ex-settle-crop {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes ex-caption-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (681px <= width <= 1000px) {
+  .ex-hero-board { height: clamp(550px, 70vw, 695px); }
+  .ex-hero-heading { font-size: clamp(3.65rem, 7.65vw, 5.25rem); }
+  .ex-hero-signature { left: 18.5%; }
+  .ex-hero-summary {
+    left: 46.5%;
+    grid-template-columns: minmax(0, 1fr) minmax(146px, 35%);
+  }
+  .ex-hero-portrait--occasion .ex-hero-caption { right: -6%; }
+  .ex-hero .ex-hero-cta { font-size: .96rem; gap: 5px; padding-inline: .5em; }
+}
+
+@media (max-width: 680px) {
+  .ex-hero-board { height: auto; }
+  .ex-hero-collage {
+    position: relative;
+    height: clamp(403px, 113vw, 610px);
+  }
+  .ex-hero-heading {
+    top: 4.2%;
+    left: 4.4%;
+    font-size: clamp(3.25rem, 13.5vw, 5.45rem);
+  }
+  .ex-hero-monogram { display: none; }
+  .ex-hero-portrait--lead {
+    top: 16.5%;
+    left: 5%;
+    width: 45%;
+    height: 51.5%;
+  }
+  .ex-hero-portrait--occasion {
+    z-index: 2;
+    top: 61.8%;
+    left: 17%;
+    width: 31%;
+    height: 30.6%;
+  }
+  .ex-hero-portrait--suiting {
+    top: 13%;
+    left: 56.9%;
+    width: 36.5%;
+    height: 43.5%;
+  }
+  .ex-hero-portrait--wedding {
+    top: 48%;
+    left: 57%;
+    width: 31%;
+    height: 34.4%;
+  }
+  .ex-hero-caption { font-size: clamp(.96rem, 4.2vw, 1.16rem); }
+  .ex-hero-portrait--occasion .ex-hero-caption { top: calc(100% + 4px); right: 0; }
+  .ex-hero-portrait--suiting .ex-hero-caption { display: none; }
+  .ex-hero-portrait--wedding .ex-hero-caption { top: 10%; right: calc(100% + 2px); }
+  .ex-hero-lookbook {
+    top: 20%;
+    right: .8%;
+    padding-inline: 2px;
+    font-size: clamp(2.05rem, 7.8vw, 3.8rem);
+  }
+  .ex-hero-signature {
+    top: 84.3%;
+    left: 55.7%;
+    font-size: clamp(2.5rem, 11.3vw, 4.65rem);
+    line-height: .68;
+  }
+  .ex-hero-summary {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px 5% 24px;
+  }
+  .ex-hero-summary > div { padding-bottom: 0; }
+  .ex-hero .ex-hero-cta { width: auto; justify-self: end; min-height: 47px; padding-inline: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-hero-portrait, .ex-hero-frame img { transform: none; }
+  .ex-hero-frame img { animation: none; }
+}

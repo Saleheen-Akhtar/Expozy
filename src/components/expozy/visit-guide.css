@@ -1,0 +1,31 @@
+.ex-visit-guide { color: var(--ex-ink); background: #f3f1e6; padding-block: clamp(58px, 6vw, 98px); }
+.ex-guide-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 3px double #8a9b86; }
+.ex-guide-title .ex-display { font-size: clamp(4rem, 7.3vw, 8rem); }
+.ex-guide-title .ex-text-link { color: var(--ex-cherry-deep); white-space: nowrap; }
+.ex-guide-folds { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-bottom: 1px solid #9da68e; }
+.ex-guide-column { min-width: 0; padding: clamp(19px, 2.5vw, 38px) clamp(16px, 2.9vw, 49px) clamp(19px, 2.4vw, 38px); }
+.ex-guide-column:first-child { padding-left: 0; }
+.ex-guide-column:last-child { padding-right: 0; }
+.ex-guide-column + .ex-guide-column {
+  border-left: 1px solid #d0d2bf;
+  background: linear-gradient(96deg, rgb(111 106 77 / 6%), transparent 15%);
+}
+.ex-guide-column h3 { font-weight: 500; font-size: clamp(1.75rem, 2.55vw, 2.75rem); line-height: 1; letter-spacing: -.03em; padding-bottom: 17px; }
+.ex-guide-column details + details { border-top: 1px solid #d0d2bf; }
+.ex-guide-column summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding-block: 9px; cursor: pointer; list-style: none; font-weight: 650; font-size: 1.1rem; line-height: 1.21; }
+.ex-guide-column summary::-webkit-details-marker { display: none; }
+.ex-guide-column summary svg { transition: rotate 250ms var(--ex-ease); }
+.ex-guide-column details[open] summary { color: var(--ex-cherry-deep); }
+.ex-guide-column details[open] summary svg { rotate: 45deg; }
+.ex-guide-column details p { padding-bottom: 16px; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.36; }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-guide-column details[open] p { animation: ex-enter 310ms var(--ex-ease) backwards; }
+}
+@media (max-width: 740px) {
+  .ex-guide-title { flex-wrap: wrap; gap: 3px 12px; }
+  .ex-guide-title .ex-display { font-size: clamp(3.8rem, 13vw, 5.6rem); }
+  .ex-guide-folds { display: block; }
+  .ex-guide-column { padding: 22px 0 14px; }
+  .ex-guide-column + .ex-guide-column { border: 0; border-top: 1px solid #a9b19c; background: none; }
+  .ex-guide-column h3 { padding-bottom: 8px; }
+}
