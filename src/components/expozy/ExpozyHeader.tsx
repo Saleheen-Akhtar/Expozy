@@ -8,7 +8,8 @@ import "./swatch-navigation.css";
 const chapters: { label: string; href: string; photo: Photo; caption: string }[] = [
   { label: "Collections", href: "/#collections", photo: photos.detail, caption: "Camel suiting · Notch lapel" },
   { label: "Lookbook", href: "/gallery/", photo: photos.kurta, caption: "Occasionwear · The embroidered stole" },
-  { label: "The cloth", href: "/#craft", photo: photos.cloth, caption: "Cloth study · Weave and stitching" },
+  // Temporarily hidden while The swatch book (#craft) section is hidden
+  // { label: "The cloth", href: "/#craft", photo: photos.cloth, caption: "Cloth study · Weave and stitching" },
   { label: "The fitting", href: "/#fitting", photo: photos.lapel, caption: "At the atelier · Taking measurements" },
   { label: "Boutiques", href: "/#visit", photo: photos.room, caption: "The fitting room · Shivaji Nagar" },
 ];
