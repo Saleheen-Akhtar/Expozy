@@ -47,7 +47,8 @@ export default function ExpozyHome() {
             <Collections />
             <OpeningMotion />
           </div>
-          <ClothStudy />
+          {/* Temporarily hidden from live site */}
+          {/* <ClothStudy /> */}
           <FittingProcess />
           <Lookbook />
           <Testimonials />
